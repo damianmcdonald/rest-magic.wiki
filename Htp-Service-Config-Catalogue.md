@@ -34,7 +34,7 @@ Creates a simple endpoint that does not support parameters
 	
 Http Verbs:	`GET`\|`POST`\|`PUT`\|`DELETE` 
 
-Sample Url:	http://myapp/myservice
+Sample Url:	(http://myapp/myservice)
 
 **Example declaration**:
 ```scala
