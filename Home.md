@@ -35,7 +35,7 @@ This is where RestMagic enters the picture. The intention is that back-end servi
 
 1. Git-clone this repository.
 
-	$ git clone git://github.com/damianmcdonald/rest-magic.git my-project
+	```$ git clone git://github.com/damianmcdonald/rest-magic.git my-project```
 
 2. Change directory into your clone:
 
