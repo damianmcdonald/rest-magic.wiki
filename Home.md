@@ -39,19 +39,19 @@ This is where RestMagic enters the picture. The intention is that back-end servi
 
 2. Change directory into your clone:
 
-	$ cd my-project
+	```$ cd my-project```
 
 3. Launch SBT:
 
-	$ sbt
+	```$ sbt```
 
 4. Compile and test everything:
 
-	> test
+	```> test```
 
 5. Start the application:
 
-	> re-start
+	```> re-start```
 
 6. Start hacking on `src/main/scala/com/github/damianmcdonald/restmagic/MyMockApi.scala`
 
