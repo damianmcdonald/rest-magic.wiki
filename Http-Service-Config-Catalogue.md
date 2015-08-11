@@ -20,7 +20,7 @@ Error Configurations
 ## Core Configurations
 
 <a name="SimpleRestConfig" />
-### SimpleRestConfig
+### [[SimpleRestConfig]](SimpleRestConfig)
 
 **Description**:
 
