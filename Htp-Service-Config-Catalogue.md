@@ -24,15 +24,15 @@ Error Configurations
 
 <table>
 <tr>
-<td>**Description**:</td>
+<td>Description:</td>
 <td>Creates a simple endpoint that does not support parameters</td>
 </tr>
 <tr>
-<td>**Config Object**:</td>
-<td>`com.github.damianmcdonald.restmagic.configurators.SimpleRestConfig`</td>
+<td>Config Object:</td>
+<td>com.github.damianmcdonald.restmagic.configurators.SimpleRestConfig</td>
 </tr>
 <tr>
-<td>**Service Provided**:</td>
+<td>Service Provided:</td>
 <td>
 Http Verbs:	`GET`\|`POST`\|`PUT`\|`DELETE` 
 
