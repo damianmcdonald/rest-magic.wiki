@@ -22,17 +22,24 @@ Error Configurations
 <a name="SimpleRestConfig" />
 ### SimpleRestConfig
 
-**Description**:
-Creates a simple endpoint that does not support parameters
-
-**Config Object**:	
-`com.github.damianmcdonald.restmagic.configurators.SimpleRestConfig`
-
-**Service Provided**:
-	
+<table>
+<tr>
+<td>**Description**:</td>
+<td>Creates a simple endpoint that does not support parameters</td>
+</tr>
+<tr>
+<td>**Config Object**:</td>
+<td>`com.github.damianmcdonald.restmagic.configurators.SimpleRestConfig`</td>
+</tr>
+<tr>
+<td>**Service Provided**:</td>
+<td>
 Http Verbs:	`GET`\|`POST`\|`PUT`\|`DELETE` 
 
 Sample Url:	http://myapp/myservice
+</td>
+</tr>
+</table>
 
 **Example declaration**:
 ```scala
