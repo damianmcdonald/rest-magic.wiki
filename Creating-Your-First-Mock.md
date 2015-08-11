@@ -1,6 +1,6 @@
 ## Anatomy Of A Mock
 
-Let's jump straight into a complete code example in order to understand how to create mocks in RestMagic.
+Let's jump straight into a complete code example in order to understand how to create API mocks in RestMagic.
 
 Here is the complete class for a simple &ldquo;Hello World&rdquo; example.
 
