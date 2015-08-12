@@ -112,7 +112,7 @@ apiPath     = "restmagic" / "welcome" / MATCH_ANY
 url request = http://localhost/restmagic/welcome/some/really/long/url
 ```
 
-This Url request will be matched as the `MATCH_ANY` directive declares that *any* paths that appear after the final `apiPath` */* will be matched.
+This Url request will be matched as the `MATCH_ANY` directive declares that *any* paths that appear after the final */* will be matched.
 
 Please note that it is not required to use a leading */* character.
 
