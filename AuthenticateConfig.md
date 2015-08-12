@@ -58,7 +58,11 @@ This example will create a RESTful web service that:
   *  [http://locahost:8085/restmagic/logon/authorize](http://locahost:8085/restmagic/logon/authorize)
 * accepts http verb `POST` requests
 * produces a response of the MIME type `application/json`
-* responds with the content &lt;h1&gt;Hello World&lt;/h1&gt;
+* responds with
+  * """{ "status": "authenticated" }""" for successful authentication
+  * """{ "status": "authorized" }""" for successful authorization
+  * Http error code: 401 for authorization failures
+  * Http error code: 403 for authorization failures
 
 <a name="parameters" />
 ## API Parameters
