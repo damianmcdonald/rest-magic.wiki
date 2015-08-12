@@ -59,7 +59,9 @@ class MyMockApi extends RegistrableMock with ConfiguratorUtils {
 
 This example will create a RESTful web service that:
 
-* creates an endpoint at protocol://hostname:port/restmagic/welcome?characterId={{characterId}}
+* creates an endpoint at 
+
+  protocol://hostname:port/restmagic/welcome?characterId={{characterId}}
 * accepts http verb `GET` requests
 * produces a response of the MIME type `application/json`
 * responds with the content contained in the `responseData` Map where the supplied *characterId* value equals the Map entry key.
@@ -148,6 +150,14 @@ responseData = Map(
 ),
 ```
 
+### paramName
+
+`paramName` is a required parameter of type `String`.
+
+It defines the named query string/form data parameter that will be captured from the Url.
+
+When the `serveMode` is set to `ByParam`, the caputred value will be used as the Map key to retrieve the value to be returned.
+
 ### serveMode
 
 `serveMode` is a required parameter of type [com.github.damianmcdonald.restmagic.configurators.ServeModeType](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/configurators/MockApiConfig.scala).
@@ -165,6 +175,35 @@ Supported `ServeModeType`:
 * `ByParam`
 
   This mode will result in the mock returning the `responseData` Map value where the captured parameter value equals the `responseData` Map Key.
+
+Example:
+```scala
+dataMode = ByParam()
+```
+
+### formMode
+
+`formMode` is a required parameter of type [com.github.damianmcdonald.restmagic.configurators.FormModeType](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/configurators/MockApiConfig.scala).
+
+Supported `FormModeType`:
+
+* `ByQueryString`
+
+  This mode will result in the mock capturing the named query string parameter (as defined by `paramName`) from a url with format:
+
+  http://localhost/restmagic/character?characterId=2.
+
+  In this example the value 2 would be captured.
+
+* `ByFormData`
+
+  This mode will result in the mock capturing the named form data parameter (as defined by `paramName`)  from a url request that contains form parameters:
+
+  http://localhost/restmagic/character
+
+  characterId=2 (as form data)
+
+  In this example the value 2 would be captured.
 
 Example:
 ```scala
