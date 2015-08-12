@@ -103,7 +103,23 @@ Static content will be accessible using the name defined in `static.path.name`.
 
 By default, the file to be served is `index.html`.
 
+### stubs.root
 
+`stubs.root` defines the path to the directory containing your data file stubs.
+
+In cases where this property is undefined, or the defined path does not exist, stubs will be served from the *convention* location of [src/main/resources/stubs](https://github.com/damianmcdonald/rest-magic/tree/master/src/main/resources/stubs)
+
+### upload.root
+
+`upload.root` defines the path to the directory where binary file uploads are stored.
+
+In cases where this property is undefined, or the defined path does not exist, binary file uploads will be stored in the *convention* location of [src/main/resources/uploads](https://github.com/damianmcdonald/rest-magic/tree/master/src/main/resources/uploads)
+
+### downloads.root
+
+`downloads.root` defines the path to the directory where binary file downloads are served.
+
+In cases where this property is undefined, or the defined path does not exist, binary file dowloads will be served from the *convention* location of [src/main/resources/downloads](https://github.com/damianmcdonald/rest-magic/tree/master/src/main/resources/downloads)
 
 
 
