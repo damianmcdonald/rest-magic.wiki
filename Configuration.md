@@ -107,19 +107,29 @@ By default, the file to be served is `index.html`.
 
 `stubs.root` defines the path to the directory containing your data file stubs.
 
-In cases where this property is undefined, or the defined path does not exist, stubs will be served from the *convention* location of [src/main/resources/stubs](https://github.com/damianmcdonald/rest-magic/tree/master/src/main/resources/stubs)
+In cases where this property is undefined, or the defined path does not exist, stubs will be served from the *convention* location of [src/main/resources/stubs](https://github.com/damianmcdonald/rest-magic/tree/master/src/main/resources/stubs).
 
 ### upload.root
 
 `upload.root` defines the path to the directory where binary file uploads are stored.
 
-In cases where this property is undefined, or the defined path does not exist, binary file uploads will be stored in the *convention* location of [src/main/resources/uploads](https://github.com/damianmcdonald/rest-magic/tree/master/src/main/resources/uploads)
+In cases where this property is undefined, or the defined path does not exist, binary file uploads will be stored in the *convention* location of [src/main/resources/uploads](https://github.com/damianmcdonald/rest-magic/tree/master/src/main/resources/uploads).
 
 ### downloads.root
 
 `downloads.root` defines the path to the directory where binary file downloads are served.
 
-In cases where this property is undefined, or the defined path does not exist, binary file dowloads will be served from the *convention* location of [src/main/resources/downloads](https://github.com/damianmcdonald/rest-magic/tree/master/src/main/resources/downloads)
+In cases where this property is undefined, or the defined path does not exist, binary file dowloads will be served from the *convention* location of [src/main/resources/downloads](https://github.com/damianmcdonald/rest-magic/tree/master/src/main/resources/downloads).
+
+### mockapi.package
+
+On startup, RestMagic searches the default package `com.github.damianmcdonald.restmagic` for all class definitions that mixin the [RegistrableMock](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/system/RegistrableMock.scala) trait.
+
+`mockapi.package` can be used to define an additonal package structure to be searched for all class definitions that mixin the [RegistrableMock](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/system/RegistrableMock.scala) trait.
+
+The RestMagic demo project, [action-figure-magic](https://github.com/damianmcdonald/action-figure-magic), defines its mocked apis in a [different package](https://github.com/damianmcdonald/action-figure-magic/blob/master/src/main/resources/application.conf), using the `mockapi.package` property to define an additional package root to be searched.
+
+
 
 
 
