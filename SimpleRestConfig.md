@@ -64,4 +64,18 @@ This example will create a RESTful web service that:
 
 ### httpMethod
 
-`httpMethod` is a required parameter of type [spray.http.HttpMethod](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.HttpMethods$). Supported HttpMethods are `GET`, `POST`, `PUT`, `DELETE`.
+`httpMethod` is a required parameter of type [spray.http.HttpMethod](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.HttpMethods$). 
+
+Supported HttpMethods are `GET`, `POST`, `PUT`, `DELETE`.
+
+### apiPath
+
+`apiPath` is a required parameter of type [spray.routing.PathMatcher0](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.routing.PathMatcher).
+
+Spray provides a powerful [Path Matching DSL](http://spray.io/documentation/1.2.2/spray-routing/path-directives/pathmatcher-dsl/). RestMagic uses this DSL to define the endpoints that will service requests.
+
+In the case of `SimpleRestConfig`, the `apiPath` is composed of *String* elements separated by the special */* character.
+
+Please note that it is not required to use a leading */* character.
+
+The test classes contained in [src/test/scala/com/github/damianmcdonald/restmagic/testapi](https://github.com/damianmcdonald/rest-magic/tree/master/src/test/scala/com/github/damianmcdonald/restmagic/testapi) containing many examples defining endpoints using [spray.routing.PathMatcher0].
