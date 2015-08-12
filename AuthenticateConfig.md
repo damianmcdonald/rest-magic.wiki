@@ -82,13 +82,13 @@ Example:
 httpMethod = GET
 ```
 
-### apiPath
+### securePathPrefix
 
-`apiPath` is a required parameter of type [spray.routing.PathMatcher0](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.routing.PathMatcher).
+`securePathPrefix` is a required parameter of type [spray.routing.PathMatcher0](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.routing.PathMatcher).
 
 Spray provides a powerful [Path Matching DSL](http://spray.io/documentation/1.2.2/spray-routing/path-directives/pathmatcher-dsl/). RestMagic uses this DSL to define the endpoints that will service requests.
 
-In the case of `SimpleRestConfig`, the `apiPath` is composed of *String* elements separated by the special */* character.
+In the case of `AuthenticateConfig`, the `securePathPrefix` is composed of *String* elements separated by the special */* character.
 
 Please note that it is not required to use a leading */* character.
 
@@ -96,8 +96,16 @@ The test classes contained in [src/test/scala/com/github/damianmcdonald/restmagi
 
 Example:
 ```scala
-apiPath = "restmagic" / "welcome"
+apiPath = "restmagic" / "logon"
 ```
+
+### authenticatePath
+
+See `securePathPrefix`.
+
+`authenticatePath` defines the endpoint that will be accessed to validate basic http credentials.
+
+
 
 ### produces
 
