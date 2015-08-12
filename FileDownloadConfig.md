@@ -48,7 +48,7 @@ This example will create a RESTful web service that:
 
 * creates an endpoint at 
 
-  [http://locahost:8085/restmagic/welcomefiledownload](http://locahost:8085/restmagic/filedownload)
+  [http://locahost:8085/restmagic/welcome/filedownload](http://locahost:8085/restmagic/filedownload)
 * accepts http verb `GET` requests
 * produces a response of the MIME type `application/pdf`
 * responds with the binary file; *sample.pdf*
