@@ -88,7 +88,7 @@ In the case of `ParameterizedRestConfig`, the `apiPath` is composed of *String* 
 
 #### MATCH_PARAM
 
-`MATCH_PARAM` will capture the content that appears following the final `apiPath` */*.
+`MATCH_PARAM` will capture the content that appears following the final */*.
 
 Consider the following: 
 
@@ -103,7 +103,7 @@ The value *english* will then be used as the Map entry key and the value that co
 
 #### MATCH_ANY
 
-`MATCH_ANY` will match any content that appears following the final `apiPath` */*.
+`MATCH_ANY` will match any content that appears following the final */*.
 
 Consider the following: 
 
