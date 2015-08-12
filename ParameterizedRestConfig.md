@@ -219,7 +219,11 @@ The `displayUrl` defines the firendly url that will be shown in the RestMagic re
 
 Example:
 ```scala
-displayUrl = "/restmagic/welcome"
+// for a MATCH_PARAM apiPath
+displayUrl = "/restmagic/welcome/{{parameter}}"
+
+// for a MATCH_ANY apiPath
+displayUrl = "/restmagic/welcome/**"
 ```
 
 
