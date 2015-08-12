@@ -98,6 +98,7 @@ RestMagic supports the IANA MIME media types as defined in [spray.http.MediaType
 
 The data that your mock service responds with, as defined by parameter `responseData`, should match the type defined via `produces`. 
 
+Example:
 ```scala
 produces = `application/json`
 ```
@@ -114,3 +115,23 @@ Valid `DataModeType`'s that are supported by `SimpleRestConfig` are:
 * `FileStub`
 
   This mode will result in the `SimpleRestConfig` mock interpreting the data defined by the `responseData` parameter as a file system path to a data stub. The content of the file will be loaded and optionally validated if the `validate` parameter is set to `true`. The mock will return the content of the file as the response to the client.
+
+Example:
+```scala
+dataMode = Inline()
+```
+
+### responseData
+
+`responseData` is a required parameter of type `String`.
+
+It can either be literal content to be returned to the client or a file system path to a data stub.
+
+The `dataMode` parameter is used to define whether `responseData` is interpreted literally or as a file system path.
+
+Example:
+```scala
+responseData = """<h1>Hello World</h1>"""
+```
+
+
