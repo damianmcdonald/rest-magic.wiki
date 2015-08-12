@@ -92,57 +92,21 @@ Example:
 apiPath = "restmagic" / "character"
 ```
 
-### produces
-
-`produces` is a required parameter of type [spray.http.MediaTypes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.MediaTypes$).
-
-RestMagic supports the IANA MIME media types as defined in [spray.http.MediaTypes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.MediaTypes$).
-
-The data that your mock service responds with, as defined by parameter `responseData`, should match the type defined via `produces`. 
-
-Example:
-```scala
-produces = `application/json`
-```
-
-### dataMode
-
-`dataMode` is a required parameter of type [com.github.damianmcdonald.restmagic.configurators.DataModeType](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/configurators/MockApiConfig.scala).
-
-Supported `DataModeType`:
-
-* `Inline`
-
-  This mode will result in the mock returning the literal data defined by the `responseData` parameter.
-
-* `FileStub`
-
-  This mode will result in the mock interpreting the data defined by the `responseData` parameter as a file system path to a data stub. The content of the file will be loaded and optionally validated if the `validate` parameter is set to `true`. The mock will return the content of the file as the response to the client.
-
-Example:
-```scala
-dataMode = Inline()
-```
-
 ### responseData
 
-`responseData` is a required parameter of type `Map[String, String]`.
+`responseData` is a required parameter of type `Map[String, ErrorCode]`.
 
-The Map structure is of format `(key -> value)` where key is the parameter captured from the url (see `apiPath`) and data is the value that corresponds to the key.
-
-The value can either be literal content to be returned to the client or a file system path to a data stub.
-
-The `dataMode` parameter is used to define whether `responseData` is interpreted literally or as a file system path.
+The Map structure is of format `(key -> errorcode)` where key is the parameter captured from the url (see `apiPath`) and data is the [ErrorCode](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/configurators/MockApiConfig.scala) value that corresponds to the key.
 
 Example:
 ```scala
 responseData = Map(
-  "english" -> """{ "response": "Hello World" }""",
-  "turkish" -> """{ "response": "Merhaba Dunya" }""",
-  "italian" -> """{ "response": "Salve Mondo" }""",
-  "spanish" -> """{ "response": "Hola Mundo" }""",
-  "german" -> """{ "response": "Halo Welt" }"""
-),
+  "1" -> ErrorCode(BadRequest, "RestMagic BadRequest error"),
+  "2" -> ErrorCode(BandwidthLimitExceeded, "RestMagic BandwidthLimitExceeded error"),
+  "3" -> ErrorCode(GatewayTimeout, "RestMagic GatewayTimeout error"),
+  "4" -> ErrorCode(NetworkConnectTimeout, "RestMagic NetworkConnectTimeout error"),
+  "5" -> ErrorCode(RequestUriTooLong, "RestMagic RequestUriTooLong error")
+)
 ```
 
 ### paramName
@@ -204,19 +168,6 @@ characterId=2 (as form data)
 Example:
 ```scala
 dataMode = ByParam()
-```
-
-### validate
-
-`validate` is an optional parameter of type `Boolean`.
-
-The `validate` parameter is used to define whether the data contained within `responseData` (either the literal content or the content of the referenced data stub) should be structurally validated.
-
-Only JSON, XML and HTML formats support validation.
-
-Example:
-```scala
-validate = true
 ```
 
 ### displayName
