@@ -5,15 +5,12 @@
 <a name="overview" />
 ## Overview
 
-`AuthenticateConfig` creates an endpoint that is intended to be used for testng Basic Http Authentication.
+`AuthenticateConfig` creates an endpoint that is intended to be used for testing Basic Http Authentication.
 
-It creates an authentication page that validates Basic Http Authentication credentials.
-
-It creates an authorization page that validates authorization to an endpoint.
-
-It responds with one of the IANA MIME media types as defined in [MediaTypes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.MediaTypes$).
-
-`AuthenticateConfig` supports the http verbs: `GET`, `POST`, `PUT`, `DELETE`.
+* creates an authentication page that validates Basic Http Authentication credentials.
+* creates an authorization page that validates authorization to an endpoint.
+* responds with one of the IANA MIME media types as defined in [MediaTypes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.MediaTypes$).
+* supports the http verbs: `GET`, `POST`, `PUT`, `DELETE`.
 
 The demo project [action-figure-magic](https://github.com/damianmcdonald/action-figure-magic) makes use of an `AuthenticateConfig` mock, an example of which can be seen [at this endpoint](TODO_HEROKU_APP_LINK). 
 
