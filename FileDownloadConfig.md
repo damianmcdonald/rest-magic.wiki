@@ -10,7 +10,7 @@
 `FileDownloadConfig` supports the http verbs: `GET`, `POST`, `PUT`, `DELETE`.
 
 <a name="declaration" />
-## Declaring a SimpleRestConfig
+## Declaring a FileDownloadConfig
 	
 [com.github.damianmcdonald.restmagic.configurators.FileDownloadConfig](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/configurators/FileDownloadConfig.scala)
 
@@ -108,6 +108,25 @@ See [[Conventions and Configuration]] in order to understand the locations that 
 Example:
 ```scala
 filePath = "/sample.pdf"
+```
+
+### binaryMode
+
+`binaryMode` is a required parameter of type [com.github.damianmcdonald.restmagic.configurators.BinaryModeType](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/configurators/MockApiConfig.scala).
+
+Supported `BinaryModeType`:
+
+* `Attachement`
+
+  This mode will result in the mock returning the literal data defined by the `responseData` parameter.
+
+* `FileStub`
+
+  This mode will result in the mock interpreting the data defined by the `responseData` parameter as a file system path to a data stub. The content of the file will be loaded and optionally validated if the `validate` parameter is set to `true`. The mock will return the content of the file as the response to the client.
+
+Example:
+```scala
+dataMode = Inline()
 ```
 
 ### displayName
