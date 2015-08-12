@@ -54,7 +54,9 @@ class MyMockApi extends RegistrableMock with ConfiguratorUtils {
 
 This example will create a RESTful web service that:
 
-* creates an endpoint at protocol://hostname:port/restmagic/welcome
+* creates an endpoint at 
+
+  [http://locahost:8085/restmagic/welcome](http://locahost:8085/restmagic/welcome)
 * accepts http verb `GET` requests
 * produces a response of the MIME type `text/html`
 * responds with the content &lt;h1&gt;Hello World&lt;/h1&gt;
@@ -155,7 +157,7 @@ RestMagic contains a registry detailing every mock service.
 
 The registry can be accessed at: 
 
-`protocol://hostname:port/restmagic/registry/registry.html`.
+[http://localhost:8085/restmagic/registry/registry.html](http://localhost:8085/restmagic/registry/registry.html)
 
 The `displayName` defines the name that will be shown in the RestMagic registry for this mock.
 
@@ -172,7 +174,7 @@ RestMagic contains a registry detailing every mock service.
 
 The registry can be accessed at: 
 
-`protocol://hostname:port/restmagic/registry/registry.html`.
+[http://localhost:8085/restmagic/registry/registry.html](http://localhost:8085/restmagic/registry/registry.html)
 
 The `displayUrl` defines the firendly url that will be shown in the RestMagic registry for this mock.
 
