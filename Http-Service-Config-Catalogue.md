@@ -250,7 +250,7 @@ private val authenticateApi = AuthenticateConfig(
 
 **Description**:
 
-Creates a simple endpoint that does not support parameters and responds with Http errors.
+Creates a simple endpoint that does not support parameters and responds with Http error codes as defined in [StatusCodes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.StatusCodes$).
 
 **Config Object**:	
 
@@ -279,7 +279,7 @@ private val simpleRestErrorApi = SimpleRestErrorConfig(
 
 **Description**:
 
-Creates an endpoint that supports a parameter and responds with Http errors
+Creates an endpoint that supports a parameter and responds with Http error codes as defined in [StatusCodes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.StatusCodes$).
 
 **Config Object**:	
 
@@ -314,7 +314,7 @@ private val parameterizedRestErrorApi = ParameterizedRestErrorConfig(
 
 **Description**:
 
-Creates an endpoint that supports a query string or form parameter and responds with Http errors
+Creates an endpoint that supports a query string or form parameter and responds with Http error codes as defined in [StatusCodes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.StatusCodes$).
 
 **Config Object**:	
 
@@ -351,7 +351,7 @@ private val parameterizedHttpErrorApi = ParameterizedHttpErrorConfig(
 
 **Description**:
 
-Creates an endpoint that supports a multipartform binary data upload and responds with Http errors
+Creates an endpoint that supports a multipartform binary data upload and responds with Http error codes as defined in [StatusCodes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.StatusCodes$).
 
 **Config Object**:	
 
