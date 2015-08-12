@@ -61,7 +61,7 @@ This example will create a RESTful web service that:
 
 * creates an endpoint at 
 
-  [http://localhost:8085/restmagic/welcome?characterId={{characterId}}]
+  [http://localhost:8085/restmagic/welcome?characterId={{characterId}}](http://localhost:8085/restmagic/welcome?characterId={{characterId}})
 * accepts http verb `GET` requests
 * produces a response of the MIME type `application/json`
 * responds with the content contained in the `responseData` Map where the supplied *characterId* value equals the Map entry key.
