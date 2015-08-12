@@ -86,6 +86,8 @@ Spray provides a powerful [Path Matching DSL](http://spray.io/documentation/1.2.
 
 In the case of `ParameterizedRestConfig`, the `apiPath` is composed of *String* elements separated by the special */* character and ending with either `MATCH_PARAM` or `MATCH_ANY`.
 
+#### MATCH_PARAM
+
 `MATCH_PARAM` will capture the content that appears following the final `apiPath` */*.
 
 For example, consider the following: 
@@ -96,6 +98,8 @@ url request = http://localhost/restmagic/welcome/english
 The `ParameterizedRestConfig` mock will capture the value *english* from this Url request, as the `MATCH_PARAM` directive declares that the value after the final */* should be captured.
 
 The value *english* will then be used as the Map entry key and the value that corresponds to this Map key (as defined in `responseData`) will be returned to the client.
+
+#### MATCH_ANY
 
 `MATCH_ANY` will match any content that appears following the final `apiPath` */*.
 
