@@ -34,7 +34,7 @@ Creates a simple endpoint that does not support parameters
 	
 Http Verbs:	`GET`\|`POST`\|`PUT`\|`DELETE` 
 
-Sample Url:	[[http://myapp/myservice]]
+Example Url:	[[http://myapp/myservice]]
 
 **Example declaration**:
 ```scala
@@ -51,19 +51,21 @@ private val simpleRestApi = SimpleRestConfig(
 ```
 
 <a name="ParameterizedRestConfig" />
-### ParameterizedRestConfig
+### [[ParameterizedRestConfig]]
 
 **Description**:
+
 Creates an endpoint that supports a parameter
 
 **Config Object**:	
+
 `com.github.damianmcdonald.restmagic.configurators.ParameterizedRestConfig`
 
 **Service Provided**:
 	
 Http Verbs:	`GET`\|`POST`\|`PUT`\|`DELETE` 
 
-Sample Url:	http://myapp/myservice/{{parameter}}
+Example Url:	http://myapp/myservice/{{parameter}}
 
 **Example declaration**:
 ```scala
@@ -87,19 +89,21 @@ private val parameterizedRestApi = ParameterizedRestConfig(
 ```
 
 <a name="ParameterizedHttpConfig" />
-### ParameterizedHttpConfig
+### [[ParameterizedHttpConfig]]
 
 **Description**:
+
 Creates an endpoint that supports a query string or form parameter
 
 **Config Object**:	
+
 `com.github.damianmcdonald.restmagic.configurators.ParameterizedHttpConfig`
 
 **Service Provided**:
 	
 Http Verbs:	`GET`\|`POST`\|`PUT`\|`DELETE` 
 
-Sample Url:	http://myapp/myservice?parameterName=parameterValue
+Example Url:	http://myapp/myservice?parameterName=parameterValue
 
 **Example declaration**:
 ```scala
@@ -125,19 +129,21 @@ private val parameterizedHttpApi = ParameterizedHttpConfig(
 ```
 
 <a name="FileUploadConfig" />
-### FileUploadConfig
+### [[FileUploadConfig]]
 
 **Description**:
+
 Creates an endpoint that supports a multipartform binary data upload
 
 **Config Object**:	
+
 `com.github.damianmcdonald.restmagic.configurators.FileUploadConfig`
 
 **Service Provided**:
 	
 Http Verbs:	`GET`\|`POST`\|`PUT`\|`DELETE`
 
-Sample Url:	http://myapp/myservice 
+Example Url:	http://myapp/myservice 
 
 Url Payload: (`MultiPartFormData` containing binary data)
 
@@ -157,19 +163,21 @@ private val fileUploadApi = FileUploadConfig(
 ```
 
 <a name="FileDownloadConfig" />
-### FileDownloadConfig
+### [[FileDownloadConfig]]
 
 **Description**:
+
 Creates an endpoint that supports a binary download
 
 **Config Object**:	
+
 `com.github.damianmcdonald.restmagic.configurators.FileDownloadConfig`
 
 **Service Provided**:
 	
 Http Verbs:	`GET`\|`POST`\|`PUT`\|`DELETE`
 
-Sample Url:	http://myapp/myservice 
+Example Url:	http://myapp/myservice 
 
 **Example declaration**:
 ```scala
@@ -185,19 +193,21 @@ private val fileDownloadApi = FileDownloadConfig(
 ```
 
 <a name="AuthenticateConfig" />
-### AuthenticateConfig
+### [[AuthenticateConfig]]
 
 **Description**:
+
 Creates an endpoint that supports basic http authentication and authorization
 
 **Config Object**:	
+
 `com.github.damianmcdonald.restmagic.configurators.AuthenticateConfig`
 
 **Service Provided**:
 	
 Http Verbs:	`GET`\|`POST`\|`PUT`\|`DELETE`
 
-Sample Url:	http://myapp/myservice 
+Example Url:	http://myapp/myservice 
 
 Url Payload:
 
@@ -236,19 +246,21 @@ private val authenticateApi = AuthenticateConfig(
 ## Error Configurations
 
 <a name="SimpleRestErrorConfig" />
-### SimpleRestErrorConfig
+### [[SimpleRestErrorConfig]]
 
 **Description**:
+
 Creates a simple endpoint that does not support parameters and responds with Http errors
 
 **Config Object**:	
+
 `com.github.damianmcdonald.restmagic.configurators.SimpleRestErrorConfig`
 
 **Service Provided**:
 	
 Http Verbs:	`GET`\|`POST`\|`PUT`\|`DELETE` 
 
-Sample Url:	http://myapp/myservice
+Example Url:	http://myapp/myservice
 
 **Example declaration**:
 ```scala
@@ -263,19 +275,21 @@ private val simpleRestErrorApi = SimpleRestErrorConfig(
 ```
 
 <a name="ParameterizedRestErrorConfig" />
-### ParameterizedRestErrorConfig
+### [[ParameterizedRestErrorConfig]]
 
 **Description**:
+
 Creates an endpoint that supports a parameter and responds with Http errors
 
 **Config Object**:	
+
 `com.github.damianmcdonald.restmagic.configurators.ParameterizedRestErrorConfig`
 
 **Service Provided**:
 	
 Http Verbs:	`GET`\|`POST`\|`PUT`\|`DELETE` 
 
-Sample Url:	http://myapp/myservice/{{parameter}}
+Example Url:	http://myapp/myservice/{{parameter}}
 
 **Example declaration**:
 ```scala
@@ -296,19 +310,21 @@ private val parameterizedRestErrorApi = ParameterizedRestErrorConfig(
 ```
 
 <a name="ParameterizedHttpErrorConfig" />
-### ParameterizedHttpErrorConfig
+### [[ParameterizedHttpErrorConfig]]
 
 **Description**:
+
 Creates an endpoint that supports a query string or form parameter and responds with Http errors
 
 **Config Object**:	
+
 `com.github.damianmcdonald.restmagic.configurators.ParameterizedHttpErrorConfig`
 
 **Service Provided**:
 	
 Http Verbs:	`GET`\|`POST`\|`PUT`\|`DELETE` 
 
-Sample Url:	http://myapp/myservice?parameterName=parameterValue
+Example Url:	http://myapp/myservice?parameterName=parameterValue
 
 **Example declaration**:
 ```scala
@@ -331,19 +347,21 @@ private val parameterizedHttpErrorApi = ParameterizedHttpErrorConfig(
 ```
 
 <a name="FileUploadErrorConfig" />
-### FileUploadErrorConfig
+### [[FileUploadErrorConfig]]
 
 **Description**:
+
 Creates an endpoint that supports a multipartform binary data upload and responds with Http errors
 
 **Config Object**:	
+
 `com.github.damianmcdonald.restmagic.configurators.FileUploadErrorConfig`
 
 **Service Provided**:
 	
 Http Verbs:	`GET`\|`POST`\|`PUT`\|`DELETE`
 
-Sample Url:	http://myapp/myservice 
+Example Url:	http://myapp/myservice 
 
 Url Payload: (`MultiPartFormData` containing binary data)
 
