@@ -30,6 +30,8 @@ This means that a data transfer format and structure is agreed upon (generally J
 
 This is where RestMagic enters the picture. The intention is that back-end services can be effectively and quickly mocked, allowing a front-end developer to concentrate on development tasks with the confidence of knowing that their code will continue to work when the RestMagic backend is replaced with a full back-end implementation.
 
+To put this into a real world context, take a look at [action-figure-magic](https://github.com/damianmcdonald/action-figure-magic). This is a demo application that uses RestMagic to mock RESTful web services in order to create a fictitious website.
+
 <a name="starting" />
 ## Getting Started
 
