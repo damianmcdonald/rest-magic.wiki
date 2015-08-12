@@ -11,7 +11,7 @@ It is a simple endpoint that does not support parameters and responds with one o
 
 `SimpleRestConfig` supports the http verbs: `GET`, `POST`, `PUT`, `DELETE`.
 
-The demo project [action-fugre-magic](https://github.com/damianmcdonald/action-figure-magic) makes use of `SimpleRestConfig` mocks, an example of which can be seen [TODO_HEROKU_APP_LINK](at this endpoint). 
+The demo project [action-figure-magic](https://github.com/damianmcdonald/action-figure-magic) makes use of `SimpleRestConfig` mocks, an example of which can be seen [at this endpoint](TODO_HEROKU_APP_LINK). 
 
 <a name="declaration" />
 ## Declaring a SimpleRestConfig
