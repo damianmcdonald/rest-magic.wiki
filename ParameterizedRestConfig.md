@@ -116,11 +116,11 @@ This Url request will be matched as the `MATCH_ANY` directive declares that *any
 
 Please note that it is not required to use a leading */* character.
 
-The test classes contained in [src/test/scala/com/github/damianmcdonald/restmagic/testapi](https://github.com/damianmcdonald/rest-magic/tree/master/src/test/scala/com/github/damianmcdonald/restmagic/testapi) contain many examples defining endpoints using [spray.routing.PathMatcher0].
+The test classes contained in [src/test/scala/com/github/damianmcdonald/restmagic/testapi](https://github.com/damianmcdonald/rest-magic/tree/master/src/test/scala/com/github/damianmcdonald/restmagic/testapi) contain many examples defining endpoints using [spray.routing.PathMatcher[String]](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.routing.PathMatcher).
 
 Example:
 ```scala
-apiPath = "restmagic" / "welcome"
+apiPath = "restmagic" / "welcome" / MATCH_PARAM
 ```
 
 ### produces
