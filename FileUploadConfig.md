@@ -12,7 +12,7 @@
 <a name="declaration" />
 ## Declaring a FileUploadConfig
 	
-`com.github.damianmcdonald.restmagic.configurators.FileUploadConfig`
+[com.github.damianmcdonald.restmagic.configurators.FileUploadConfig](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/configurators/FileUploadConfig.scala)
 
 ```scala
 import com.github.damianmcdonald.restmagic.configurators._
