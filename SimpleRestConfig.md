@@ -68,6 +68,11 @@ This example will create a RESTful web service that:
 
 Supported HttpMethods are `GET`, `POST`, `PUT`, `DELETE`.
 
+Example:
+
+  httpMethod = GET
+
+
 ### apiPath
 
 `apiPath` is a required parameter of type [spray.routing.PathMatcher0](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.routing.PathMatcher).
