@@ -59,7 +59,9 @@ class MyMockApi extends RegistrableMock with ConfiguratorUtils {
 
 This example will create a RESTful web service that:
 
-* creates an endpoint at protocol://hostname:port/restmagic/welcome/{{parameter}}
+* creates an endpoint at 
+
+  [http://localhost:8085/restmagic/welcome/{{parameter}}](http://localhost:8085/restmagic/welcome/{{parameter}})
 * accepts http verb `GET` requests
 * produces a response of the MIME type `application/json`
 * responds with the content contained in the `responseData` Map where the supplied *parameter* value equals the Map entry key.
