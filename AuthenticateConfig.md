@@ -33,7 +33,11 @@ class MyMockApi extends RegistrableMock {
     securePathPrefix = "restmagic" / "logon",
     authenticatePath = "authenticate",
     authorizePath = "authorize",
-    credentials = Map("luke" -> "12345", "han" -> "qwerty", "yoda" -> "654321"),
+    credentials = Map(
+                      "luke" -> "12345", 
+                      "han" -> "qwerty", 
+                      "yoda" -> "654321"
+                  ),
     authorizedUsers = List("luke", "yoda"),
     produces = `application/json`,
     authenticateResponseData = """{ "status": "authenticated" }""",
