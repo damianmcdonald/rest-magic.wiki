@@ -96,7 +96,7 @@ The test classes contained in [src/test/scala/com/github/damianmcdonald/restmagi
 
 Example:
 ```scala
-apiPath = "restmagic" / "logon"
+securePathPrefix = "restmagic" / "logon"
 ```
 
 ### authenticatePath
@@ -104,6 +104,15 @@ apiPath = "restmagic" / "logon"
 See `securePathPrefix`.
 
 `authenticatePath` defines the endpoint that will be accessed to validate basic http credentials.
+
+The path is appended to the path already defined by `securePathPrefix`.
+
+Example:
+```scala
+securePathPrefix = "restmagic" / "logon"
+authenticatePath = "authenticate"
+// the authentication end point would become; restmagic/logon/authenticate
+```
 
 
 
