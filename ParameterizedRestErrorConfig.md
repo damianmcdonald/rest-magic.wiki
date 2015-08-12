@@ -58,7 +58,7 @@ This example will create a RESTful web service that:
 
   [http://locahost:8085/restmagic/parameterizedrest/error/{{errorId}}](http://locahost:8085/restmagic/parameterizedrest/error/{{errorId}})
 * accepts http verb `GET` requests
-* produces a Http error that corresponds to the provided errorId parameter
+* produces a Http error that corresponds to the provided *errorId* parameter
 
 <a name="parameters" />
 ## API Parameters
