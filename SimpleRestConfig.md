@@ -69,9 +69,9 @@ This example will create a RESTful web service that:
 Supported HttpMethods are `GET`, `POST`, `PUT`, `DELETE`.
 
 Example:
-
-  httpMethod = GET
-
+```scala
+httpMethod = GET
+```
 
 ### apiPath
 
@@ -84,3 +84,8 @@ In the case of `SimpleRestConfig`, the `apiPath` is composed of *String* element
 Please note that it is not required to use a leading */* character.
 
 The test classes contained in [src/test/scala/com/github/damianmcdonald/restmagic/testapi](https://github.com/damianmcdonald/rest-magic/tree/master/src/test/scala/com/github/damianmcdonald/restmagic/testapi) containing many examples defining endpoints using [spray.routing.PathMatcher0].
+
+Example:
+```scala
+apiPath = "restmagic" / "welcome"
+```
