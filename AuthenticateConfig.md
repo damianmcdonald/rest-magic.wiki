@@ -105,6 +105,10 @@ See `securePathPrefix`.
 
 `authenticatePath` defines the endpoint that will be accessed to validate basic http credentials.
 
+The supplied credentials will be validated against the `credentials` Map.
+
+An authorization failure will result in a Http error code: 401.
+
 The path is appended to the path already defined by `securePathPrefix`.
 
 Example:
@@ -114,7 +118,38 @@ authenticatePath = "authenticate"
 // the authentication end point would become; restmagic/logon/authenticate
 ```
 
+### authorizePath
 
+See `securePathPrefix`.
+
+`authorizePath` defines the endpoint that will be used to test authorization.
+
+The supplied credentials will be validated against the `authorizedUsers` List to determine if the user is authorized to access the resource.
+
+An authentication failure will result in a Http error code: 403.
+
+The path is appended to the path already defined by `securePathPrefix`.
+
+Example:
+```scala
+securePathPrefix = "restmagic" / "logon"
+authenticatePath = "authorize"
+// the authorization end point would become; restmagic/logon/authorize
+```
+
+### credentials
+
+`credentials` is a required parameter of type [Map[String, String]].
+
+It takes the format `(username -> password)`.
+
+The `credentials` map is used to validate the provided Http Basic Authentication credentials.
+
+### authorizedUsers
+
+`authorizedUsers` is a required parameter of type [List[String]].
+
+It contains the names of the users (from the `credentials` map) that are authorized to access the endpoint defined by `authorizePath`.
 
 ### produces
 
