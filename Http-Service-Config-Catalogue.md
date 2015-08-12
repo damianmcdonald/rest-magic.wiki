@@ -65,7 +65,7 @@ Creates an endpoint that supports a parameter
 	
 Http Verbs:	`GET`\|`POST`\|`PUT`\|`DELETE` 
 
-Example Url:	http://myapp/myservice/{{parameter}}
+Example Url:	[[http://myapp/myservice/{{parameter}}]]
 
 **Example declaration**:
 ```scala
@@ -103,7 +103,7 @@ Creates an endpoint that supports a query string or form parameter
 	
 Http Verbs:	`GET`\|`POST`\|`PUT`\|`DELETE` 
 
-Example Url:	http://myapp/myservice?parameterName=parameterValue
+Example Url:	[[http://myapp/myservice?parameterName=parameterValue]]
 
 **Example declaration**:
 ```scala
@@ -143,7 +143,7 @@ Creates an endpoint that supports a multipartform binary data upload
 	
 Http Verbs:	`GET`\|`POST`\|`PUT`\|`DELETE`
 
-Example Url:	http://myapp/myservice 
+Example Url:	[[http://myapp/myservice]]
 
 Url Payload: (`MultiPartFormData` containing binary data)
 
@@ -177,7 +177,7 @@ Creates an endpoint that supports a binary download
 	
 Http Verbs:	`GET`\|`POST`\|`PUT`\|`DELETE`
 
-Example Url:	http://myapp/myservice 
+Example Url:	[[http://myapp/myservice]] 
 
 **Example declaration**:
 ```scala
@@ -207,7 +207,7 @@ Creates an endpoint that supports basic http authentication and authorization
 	
 Http Verbs:	`GET`\|`POST`\|`PUT`\|`DELETE`
 
-Example Url:	http://myapp/myservice 
+Example Url:	[[http://myapp/myservice]] 
 
 Url Payload:
 
@@ -260,7 +260,7 @@ Creates a simple endpoint that does not support parameters and responds with Htt
 	
 Http Verbs:	`GET`\|`POST`\|`PUT`\|`DELETE` 
 
-Example Url:	http://myapp/myservice
+Example Url:	[[http://myapp/myservice]]
 
 **Example declaration**:
 ```scala
@@ -289,7 +289,7 @@ Creates an endpoint that supports a parameter and responds with Http errors
 	
 Http Verbs:	`GET`\|`POST`\|`PUT`\|`DELETE` 
 
-Example Url:	http://myapp/myservice/{{parameter}}
+Example Url:	[[http://myapp/myservice/{{parameter}}]]
 
 **Example declaration**:
 ```scala
@@ -324,7 +324,7 @@ Creates an endpoint that supports a query string or form parameter and responds 
 	
 Http Verbs:	`GET`\|`POST`\|`PUT`\|`DELETE` 
 
-Example Url:	http://myapp/myservice?parameterName=parameterValue
+Example Url:	[[http://myapp/myservice?parameterName=parameterValue]]
 
 **Example declaration**:
 ```scala
@@ -361,7 +361,7 @@ Creates an endpoint that supports a multipartform binary data upload and respond
 	
 Http Verbs:	`GET`\|`POST`\|`PUT`\|`DELETE`
 
-Example Url:	http://myapp/myservice 
+Example Url:	[[http://myapp/myservice]]
 
 Url Payload: (`MultiPartFormData` containing binary data)
 
