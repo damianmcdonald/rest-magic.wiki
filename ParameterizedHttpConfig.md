@@ -12,7 +12,7 @@
 <a name="declaration" />
 ## Declaring a ParameterizedHttpConfig
 	
-`com.github.damianmcdonald.restmagic.configurators.ParameterizedHttpConfig`
+[com.github.damianmcdonald.restmagic.configurators.ParameterizedHttpConfig](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/configurators/ParameterizedHttpConfig.scala)
 
 ```scala
 import com.github.damianmcdonald.restmagic.configurators.DataMode._
