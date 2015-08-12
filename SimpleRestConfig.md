@@ -134,4 +134,17 @@ Example:
 responseData = """<h1>Hello World</h1>"""
 ```
 
+### validate
+
+`validate` is a required parameter of type `Boolean`.
+
+The `validate` parameter is used to define whether the data contained within `responseData` (either the literal content or the content of the referenced data stub) should be structurally validated.
+
+Only JSON, XML and HTML formats support validation.
+
+Example:
+```scala
+validate = true
+```
+
 
