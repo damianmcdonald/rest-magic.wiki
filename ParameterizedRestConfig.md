@@ -14,7 +14,7 @@ The demo project [action-figure-magic](https://github.com/damianmcdonald/action-
 <a name="declaration" />
 ## Declaring a ParameterizedRestConfig
 	
-`com.github.damianmcdonald.restmagic.configurators.ParameterizedRestConfig`
+[com.github.damianmcdonald.restmagic.configurators.ParameterizedRestConfig](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/configurators/ParameterizedRestConfig.scala)
 
 ```scala
 import com.github.damianmcdonald.restmagic.configurators.DataMode._
