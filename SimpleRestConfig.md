@@ -51,3 +51,10 @@ class MyMockApi extends RegistrableMock with ConfiguratorUtils {
 
 }
 ```
+
+This example will create a RESTful web service that:
+
+* creates an endpoint at protocol://hostname:port/restmagic/welcome
+* accepts http verb `GET` requests
+* produces a response of the MIME type `text/html`
+* responds with the content <h1>Hello World</h1>
