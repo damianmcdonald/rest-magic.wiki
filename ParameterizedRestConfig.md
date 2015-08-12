@@ -145,6 +145,7 @@ Supported `DataModeType`'s:
 * `Inline`
 
   This mode will result in the mock returning the literal data defined by the `responseData` parameter.
+
 * `FileStub`
 
   This mode will result in the mock interpreting the data defined by the `responseData` parameter as a file system path to a data stub. The content of the file will be loaded and optionally validated if the `validate` parameter is set to `true`. The mock will return the content of the file as the response to the client.
@@ -173,6 +174,29 @@ responseData = Map(
   "spanish" -> """{ "response": "Hola Mundo" }""",
   "german" -> """{ "response": "Halo Welt" }"""
 ),
+```
+
+### serveMode
+
+`serveMode` is a required parameter of type [com.github.damianmcdonald.restmagic.configurators.ServeModeType](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/configurators/MockApiConfig.scala).
+
+Supported `ServeModeType`'s:
+
+* `Singular`
+
+  This mode will result in the mock returning the first (and only) entry contained in the `responseData` Map.
+
+* `Random`
+
+  This mode will result in the mock returning a random entry from the `responseData` Map.
+
+* `ByParam`
+
+  This mode will result in the mock returning the Map value where the captured parameter value equals the Map Key.
+
+Example:
+```scala
+dataMode = ByParam()
 ```
 
 ### validate
