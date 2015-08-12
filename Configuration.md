@@ -1,6 +1,5 @@
 1. <a href="#app-conf">application.conf</a>
-1. <a href="#problem">What Problem Does RestMagic Solve?</a>
-1. <a href="#starting">Getting Started</a>
+1. <a href="#properties">Properties</a>
 
 <a name="app-conf" />
 ## application.conf
@@ -61,43 +60,50 @@ spray.can.server {
 }
 ```
 
-<a name="problem" />
-## What Problem Does RestMagic Solve?
+<a name="properties" />
+## Properties
 
-Modern web development typically uses frameworks and techniques that result in loose coupling between front-end and back-end services. 
+[application.conf](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/resources/application.conf) contains default property configurations that are sufficient to begin using RestMagic.
 
-This means that a data transfer format and structure is agreed upon (generally JSON) by the front and back ends. From the perspective of a front-end developer, a fully implemented back-end is not required for development purposes. All that is needed is a server that implements the expected endpoints and data structures.
+These property values can be configured to allow RestMagic to operate in a customized way that better suits your environment.
 
-This is where RestMagic enters the picture. The intention is that back-end services can be effectively and quickly mocked, allowing a front-end developer to concentrate on development tasks with the confidence of knowing that their code will continue to work when the RestMagic backend is replaced with a full back-end implementation.
+The individual property entries are detailed below.
 
-To put this into a real world context, take a look at [action-figure-magic](https://github.com/damianmcdonald/action-figure-magic). This is a demo application that uses RestMagic to mock RESTful web services in order to create a fictitious website.
+### host
 
-<a name="starting" />
-## Getting Started
+The `host` property is the IP4, IP6 or hostname value that Restmagic should bind to.
 
-1. Git-clone this repository.
+The value *0.0.0.0* can be used to specify that RestMagic should bind to all interfaces.
 
-	```$ git clone git://github.com/damianmcdonald/rest-magic.git my-project```
+### port
 
-2. Change directory into your clone:
+The `port` number that the RestMagic server will listen for requests.
 
-	```$ cd my-project```
+### static.path.name
 
-3. Launch SBT:
+`static.path.name` defines the vitual directory name from which static content will be served.
 
-	```$ sbt```
+Static content is served from [src/main/resources/static](https://github.com/damianmcdonald/rest-magic/tree/master/src/main/resources/static).
 
-4. Compile and test everything:
+A route is defined to handle the default entry path into the application. The page that will be served when a user enters RestMagic is defined via the property `static.index`.
 
-	```> test```
+An additonal route is defined to handle static content assets. A client attempting to connect to the path /assets will be served content from the [src/main/resources/static/assets](https://github.com/damianmcdonald/rest-magic/tree/master/src/main/resources/static/assets) directory.
 
-5. Start the application:
+For Single Page Web Applications, these defaults are likely to be sufficient.
 
-	```> re-start```
+Please see [action-figure-magic](https://github.com/damianmcdonald/action-figure-magic) in order to see a demo project that uses RestMagic. You will be able to see an example of how the static content for this project has been structured.
 
-6. Start hacking on `src/main/scala/com/github/damianmcdonald/restmagic/MyMockApi.scala`
+For use cases that are not covered by these defaults, a specifc path can be declared to reference the [static](https://github.com/damianmcdonald/rest-magic/tree/master/src/main/resources/static) directory.
 
-Learn more about [[Creating Your First Mock]] and [[Available Mocks]].
+Static content will not be accessible using the name defined in `static.path.name`.
+
+### static.index
+
+`static.index` is the name of the initial page to be served from the [src/main/resources/static](https://github.com/damianmcdonald/rest-magic/tree/master/src/main/resources/static) when a user navigates to the root of your rest-magic application.
+
+By default, the file to be served is `index.html`.
+
+
 
 
 
