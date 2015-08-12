@@ -97,3 +97,7 @@ apiPath = "restmagic" / "welcome"
 RestMagic supports the IANA MIME media types as defined in [spray.http.MediaTypes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.MediaTypes$).
 
 The data that your mock service responds with, as defined by parameter `responseData`, should match the type defined via `produces`. 
+
+```scala
+produces = `application/json`
+```
