@@ -1,1 +1,60 @@
-test
+1. <a href="#overview">Overview</a>
+1. <a href="#declaration">Declaring a SimpleRestConfig</a>
+1. <a href="#principles">What Design Principles Underlie Hystrix?</a>
+
+<a name="overview" />
+## Overview
+
+`SimpleRestConfig` is the most basic RESTful web service mock that can be created using RestMagic.
+
+It is a simple endpoint that does not support parameters and responds with one of the IANA MIME media types as defined in [MediaTypes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.MediaTypes$).
+
+`SimpleRestConfig` supports the http verbs: `GET`, `POST`, `PUT`, `DELETE`.
+
+The demo project [action-fugre-magic](https://github.com/damianmcdonald/action-figure-magic) makes use of `SimpleRestConfig` mocks, an example of which can be seen [TODO_HEROKU_APP_LINK](at this endpoint). 
+
+<a name="declaration" />
+## Declaring a SimpleRestConfig
+	
+`com.github.damianmcdonald.restmagic.configurators.SimpleRestConfig`
+
+```scala
+import com.github.damianmcdonald.restmagic.configurators.DataMode._
+import com.github.damianmcdonald.restmagic.configurators.ServeMode._
+import com.github.damianmcdonald.restmagic.configurators._
+import com.github.damianmcdonald.restmagic.system.RegistrableMock
+import com.github.damianmcdonald.restmagic.configurators.FormMode.{ ByFormData, ByQueryString }
+import spray.http.HttpMethods._
+import spray.http.MediaTypes._
+import spray.routing.Directives._
+import spray.http.StatusCodes._
+import com.github.damianmcdonald.restmagic.configurators.utils.ConfiguratorUtils
+
+class MyMockApi extends RegistrableMock with ConfiguratorUtils {
+
+  private val simpleRestApi = SimpleRestConfig(
+    httpMethod = GET,
+    apiPath = "restmagic" / "welcome",
+    produces = `text/html`,
+    dataMode = Inline(),
+    responseData = """<h1>Hello World</h1>""",
+    validate = true,
+    displayName = "Simple Rest Api",
+    displayUrl = "/restmagic/welcome"
+  )
+
+  /**
+   * The RegistrableMock trait requires the implementation of getApiConfig.
+   * This method returns a List containing all of the api configurations
+   * to be transformed into web services.
+   */
+  override def getApiConfig = {
+    List(
+      simpleRestApi,
+      parameterizedRestApi,
+      parameterizedHttpByQueryStringApi
+    )
+  }
+
+}
+```
