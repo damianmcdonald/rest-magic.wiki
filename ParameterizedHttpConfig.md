@@ -1,5 +1,5 @@
 1. <a href="#overview">Overview</a>
-1. <a href="#declaration">Declaring a ParameterizedRestConfig</a>
+1. <a href="#declaration">Declaring a ParameterizedHttpConfig</a>
 1. <a href="#parameters">API Parameters</a>
 
 <a name="overview" />
