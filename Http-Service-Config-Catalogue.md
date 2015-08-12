@@ -24,7 +24,7 @@ Error Configurations
 
 **Description**:
 
-Creates a simple endpoint that does not support parameters
+Creates a simple endpoint that does not support parameters and responds with one of the IANA MIME media types as defined in [[https://github.com/spray/spray/blob/master/spray-http/src/main/scala/spray/http/MediaType.scala]](MediaTypes).
 
 **Config Object**:
 	
@@ -55,7 +55,7 @@ private val simpleRestApi = SimpleRestConfig(
 
 **Description**:
 
-Creates an endpoint that supports a parameter
+Creates an endpoint that supports a parameter and responds with one of the IANA MIME media types as defined in [[https://github.com/spray/spray/blob/master/spray-http/src/main/scala/spray/http/MediaType.scala]](MediaTypes).
 
 **Config Object**:	
 
@@ -93,7 +93,7 @@ private val parameterizedRestApi = ParameterizedRestConfig(
 
 **Description**:
 
-Creates an endpoint that supports a query string or form parameter
+Creates an endpoint that supports a query string or form parameter.
 
 **Config Object**:	
 
@@ -133,7 +133,7 @@ private val parameterizedHttpApi = ParameterizedHttpConfig(
 
 **Description**:
 
-Creates an endpoint that supports a multipartform binary data upload
+Creates an endpoint that supports a multipartform binary data upload.
 
 **Config Object**:	
 
@@ -167,7 +167,7 @@ private val fileUploadApi = FileUploadConfig(
 
 **Description**:
 
-Creates an endpoint that supports a binary download
+Creates an endpoint that supports a binary download.
 
 **Config Object**:	
 
@@ -197,7 +197,7 @@ private val fileDownloadApi = FileDownloadConfig(
 
 **Description**:
 
-Creates an endpoint that supports basic http authentication and authorization
+Creates an endpoint that supports basic http authentication and authorization.
 
 **Config Object**:	
 
@@ -250,7 +250,7 @@ private val authenticateApi = AuthenticateConfig(
 
 **Description**:
 
-Creates a simple endpoint that does not support parameters and responds with Http errors
+Creates a simple endpoint that does not support parameters and responds with Http errors.
 
 **Config Object**:	
 
