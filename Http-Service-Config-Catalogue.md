@@ -24,7 +24,7 @@ Error Configurations
 
 **Description**:
 
-Creates a simple endpoint that does not support parameters and responds with one of the IANA MIME media types as defined in [MediaTypes](https://github.com/spray/spray/blob/master/spray-http/src/main/scala/spray/http/MediaType.scala).
+Creates a simple endpoint that does not support parameters and responds with one of the IANA MIME media types as defined in [MediaTypes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.MediaTypes$).
 
 **Config Object**:
 	
@@ -55,7 +55,7 @@ private val simpleRestApi = SimpleRestConfig(
 
 **Description**:
 
-Creates an endpoint that supports a parameter and responds with one of the IANA MIME media types as defined in [MediaTypes](https://github.com/spray/spray/blob/master/spray-http/src/main/scala/spray/http/MediaType.scala).
+Creates an endpoint that supports a parameter and responds with one of the IANA MIME media types as defined in [MediaTypes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.MediaTypes$).
 
 **Config Object**:	
 
@@ -93,7 +93,7 @@ private val parameterizedRestApi = ParameterizedRestConfig(
 
 **Description**:
 
-Creates an endpoint that supports a query string or form parameter and responds with one of the IANA MIME media types as defined in [MediaTypes](https://github.com/spray/spray/blob/master/spray-http/src/main/scala/spray/http/MediaType.scala).
+Creates an endpoint that supports a query string or form parameter and responds with one of the IANA MIME media types as defined in [MediaTypes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.MediaTypes$).
 
 **Config Object**:	
 
@@ -133,7 +133,7 @@ private val parameterizedHttpApi = ParameterizedHttpConfig(
 
 **Description**:
 
-Creates an endpoint that supports a multipartform binary data upload and responds with one of the IANA MIME media types as defined in [MediaTypes](https://github.com/spray/spray/blob/master/spray-http/src/main/scala/spray/http/MediaType.scala).
+Creates an endpoint that supports a multipartform binary data upload and responds with one of the IANA MIME media types as defined in [MediaTypes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.MediaTypes$).
 
 **Config Object**:	
 
@@ -167,7 +167,7 @@ private val fileUploadApi = FileUploadConfig(
 
 **Description**:
 
-Creates an endpoint that supports a binary download and responds with one of the binary `application` IANA MIME media types as defined in [MediaTypes](https://github.com/spray/spray/blob/master/spray-http/src/main/scala/spray/http/MediaType.scala).
+Creates an endpoint that supports a binary download and responds with one of the binary `application` IANA MIME media types as defined in [MediaTypes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.MediaTypes$).
 
 **Config Object**:	
 
@@ -197,7 +197,7 @@ private val fileDownloadApi = FileDownloadConfig(
 
 **Description**:
 
-Creates an endpoint that supports basic http authentication and authorization and responds with one of the IANA MIME media types as defined in [MediaTypes](https://github.com/spray/spray/blob/master/spray-http/src/main/scala/spray/http/MediaType.scala).
+Creates an endpoint that supports basic http authentication and authorization and responds with one of the IANA MIME media types as defined in [MediaTypes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.MediaTypes$).
 
 **Config Object**:	
 
