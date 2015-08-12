@@ -136,7 +136,7 @@ responseData = """<h1>Hello World</h1>"""
 
 ### validate
 
-`validate` is a required parameter of type `Boolean`.
+`validate` is an optional parameter of type `Boolean`.
 
 The `validate` parameter is used to define whether the data contained within `responseData` (either the literal content or the content of the referenced data stub) should be structurally validated.
 
@@ -149,7 +149,33 @@ validate = true
 
 ### displayName
 
+`displayName` is an optional parameter of type `String`.
 
+RestMagic contains a registry detailing every mock service.
+
+The registry can be accessed at: [protocol://hostname:port/restmagic/registry/registry.html].
+
+The `displayName` defines the name that will be shown in the RestMagic registry for this mock.
+
+Example:
+```scala
+displayName = "My Rest Api"
+```
+
+### displayUrl
+
+`displayUrl` is an optional parameter of type `String`.
+
+RestMagic contains a registry detailing every mock service.
+
+The registry can be accessed at: [protocol://hostname:port/restmagic/registry/registry.html].
+
+The `displayUrl` defines the firendly url that will be shown in the RestMagic registry for this mock.
+
+Example:
+```scala
+displayUrl = "/restmagic/welcome"
+```
 
 
 
