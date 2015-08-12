@@ -45,9 +45,7 @@ class MyMockApi extends RegistrableMock with ConfiguratorUtils {
 
   override def getApiConfig = {
     List(
-      simpleRestApi,
-      parameterizedRestApi,
-      parameterizedHttpByQueryStringApi
+      simpleRestApi
     )
   }
 
