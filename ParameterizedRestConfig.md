@@ -140,7 +140,7 @@ produces = `application/json`
 
 `dataMode` is a required parameter of type [com.github.damianmcdonald.restmagic.configurators.DataModeType](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/configurators/MockApiConfig.scala).
 
-Supported `DataModeType`'s:
+Supported `DataModeType`:
 
 * `Inline`
 
@@ -180,7 +180,7 @@ responseData = Map(
 
 `serveMode` is a required parameter of type [com.github.damianmcdonald.restmagic.configurators.ServeModeType](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/configurators/MockApiConfig.scala).
 
-Supported `ServeModeType`'s:
+Supported `ServeModeType`:
 
 * `Singular`
 
@@ -192,7 +192,7 @@ Supported `ServeModeType`'s:
 
 * `ByParam`
 
-  This mode will result in the mock returning the Map value where the captured parameter value equals the Map Key.
+  This mode will result in the mock returning the `responseData` Map value where the captured parameter value equals the `responseData` Map Key.
 
 Example:
 ```scala
