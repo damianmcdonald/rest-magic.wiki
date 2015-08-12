@@ -1,7 +1,6 @@
 1. <a href="#overview">Overview</a>
 1. <a href="#declaration">Declaring a SimpleRestConfig</a>
 1. <a href="#parameters">API Parameters</a>
-2. <a href="#parameters">API Parameters</a>
 
 <a name="overview" />
 ## Overview
@@ -63,3 +62,6 @@ This example will create a RESTful web service that:
 <a name="parameters" />
 ## API Parameters
 
+### httpMethod
+
+`httpMethod` is a required parameter of type [spray.http.HttpMethod](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.HttpMethods$). Supported HttpMethods are `GET`, `POST`, `PUT`, `DELETE`.
