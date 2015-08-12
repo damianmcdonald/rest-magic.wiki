@@ -7,7 +7,7 @@
 
 Configuration of RestMagic takes place via [src/main/resources/application.conf](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/resources/application.conf)
 
-```inf
+```properties
 # configuration options for rest-magic application
 restmagic {
 
