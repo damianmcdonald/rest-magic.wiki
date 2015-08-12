@@ -63,8 +63,8 @@ This example will create a RESTful web service that:
 * accepts http verb `POST` requests
 * produces a response of the MIME type `application/json`
 * responds with
-  * """{ "status": "authenticated" }""" for successful authentication
-  * """{ "status": "authorized" }""" for successful authorization
+  * { "status": "authenticated" } for successful authentication
+  * { "status": "authorized" } for successful authorization
   * Http error code: 401 for authorization failures
   * Http error code: 403 for authorization failures
 
