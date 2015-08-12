@@ -57,4 +57,4 @@ This example will create a RESTful web service that:
 * creates an endpoint at protocol://hostname:port/restmagic/welcome
 * accepts http verb `GET` requests
 * produces a response of the MIME type `text/html`
-* responds with the content <h1>Hello World</h1>
+* responds with the content &lt;h1&gt;Hello World&lt;/h1&gt;
