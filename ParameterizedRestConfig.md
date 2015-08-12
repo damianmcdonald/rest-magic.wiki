@@ -140,7 +140,7 @@ produces = `application/json`
 
 `dataMode` is a required parameter of type [com.github.damianmcdonald.restmagic.configurators.DataModeType](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/configurators/MockApiConfig.scala).
 
-Valid `DataModeType`'s that are supported are:
+Supported `DataModeType`'s:
 
 * `Inline`
 
