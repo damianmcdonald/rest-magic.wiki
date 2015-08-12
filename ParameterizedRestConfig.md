@@ -93,7 +93,7 @@ In the case of `ParameterizedRestConfig`, the `apiPath` is composed of *String* 
 For example, consider the following: 
 
 ```
-apiPath =     "restmagic" / "welcome" / MATCH_PARAM
+apiPath     = "restmagic" / "welcome" / MATCH_PARAM
 url request = http://localhost/restmagic/welcome/english
 ```
 
@@ -108,7 +108,7 @@ The value *english* will then be used as the Map entry key and the value that co
 For example, consider the following: 
 
 ```
-apiPath =     "restmagic" / "welcome" / MATCH_ANY
+apiPath     = "restmagic" / "welcome" / MATCH_ANY
 url request = http://localhost/restmagic/welcome/some/really/long/url/path/to/resources
 ```
 
