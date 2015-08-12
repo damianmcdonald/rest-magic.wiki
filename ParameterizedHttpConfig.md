@@ -191,19 +191,20 @@ Supported `FormModeType`:
 
   This mode will result in the mock capturing the named query string parameter (as defined by `paramName`) from a url with format:
 
-  http://localhost/restmagic/character?characterId=2.
-
-  In this example the value 2 would be captured.
+```
+// In this example the value 2 would be captured.
+http://localhost/restmagic/character?characterId=2
+```
 
 * `ByFormData`
 
   This mode will result in the mock capturing the named form data parameter (as defined by `paramName`)  from a url request that contains form parameters:
 
-  http://localhost/restmagic/character
-
-  characterId=2 (as form data)
-
-  In this example the value 2 would be captured.
+```
+// In this example the value 2 would be captured
+http://localhost/restmagic/character
+characterId=2 (as form data)
+```
 
 Example:
 ```scala
