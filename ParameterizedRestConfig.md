@@ -90,7 +90,7 @@ In the case of `ParameterizedRestConfig`, the `apiPath` is composed of *String* 
 
 `MATCH_PARAM` will capture the content that appears following the final `apiPath` */*.
 
-For example, consider the following: 
+Consider the following: 
 
 ```
 apiPath     = "restmagic" / "welcome" / MATCH_PARAM
@@ -105,7 +105,7 @@ The value *english* will then be used as the Map entry key and the value that co
 
 `MATCH_ANY` will match any content that appears following the final `apiPath` */*.
 
-For example, consider the following: 
+Consider the following: 
 
 ```
 apiPath     = "restmagic" / "welcome" / MATCH_ANY
