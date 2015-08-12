@@ -15,7 +15,7 @@
 The demo project [action-figure-magic](https://github.com/damianmcdonald/action-figure-magic) makes use of an `AuthenticateConfig` mock, an example of which can be seen [at this endpoint](TODO_HEROKU_APP_LINK). 
 
 <a name="declaration" />
-## Declaring a AuthenticateConfig
+## Declaring an AuthenticateConfig
 	
 [com.github.damianmcdonald.restmagic.configurators.AuthenticateConfig](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/configurators/AuthenticateConfig.scala)
 
