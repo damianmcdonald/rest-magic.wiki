@@ -222,7 +222,7 @@ RestMagic contains a registry detailing every mock service.
 
 The registry can be accessed at: 
 
-`protocol://hostname:port/restmagic/registry/registry.html`.
+[http://localhost:8085/restmagic/registry/registry.html](http://localhost:8085/restmagic/registry/registry.html)
 
 The `displayName` defines the name that will be shown in the RestMagic registry for this mock.
 
@@ -239,7 +239,7 @@ RestMagic contains a registry detailing every mock service.
 
 The registry can be accessed at: 
 
-`protocol://hostname:port/restmagic/registry/registry.html`.
+[http://localhost:8085/restmagic/registry/registry.html](http://localhost:8085/restmagic/registry/registry.html)
 
 The `displayUrl` defines the firendly url that will be shown in the RestMagic registry for this mock.
 
