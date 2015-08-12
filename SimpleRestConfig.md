@@ -89,3 +89,6 @@ Example:
 ```scala
 apiPath = "restmagic" / "welcome"
 ```
+
+### produces
+
