@@ -116,17 +116,21 @@ filePath = "/sample.pdf"
 
 Supported `BinaryModeType`:
 
-* `Attachement`
+* `Attachment`
 
-  This mode will result in the mock returning the literal data defined by the `responseData` parameter.
+  This mode will result in the Content-Disposition response header being set to *Attachment*.
+ 
+  In general, when using the `Attachment`mode the browser will prompt the user to save the file.
 
-* `FileStub`
+* `Inline`
 
-  This mode will result in the mock interpreting the data defined by the `responseData` parameter as a file system path to a data stub. The content of the file will be loaded and optionally validated if the `validate` parameter is set to `true`. The mock will return the content of the file as the response to the client.
+  This mode will result in the Content-Disposition response header being set to *Inline*.
+ 
+  In general, when using the `Inline` mode the browser will attempt to open the file within the browser.
 
 Example:
 ```scala
-dataMode = Inline()
+binaryMode = Attachment()
 ```
 
 ### displayName
@@ -143,7 +147,7 @@ The `displayName` defines the name that will be shown in the RestMagic registry 
 
 Example:
 ```scala
-displayName = "My Rest Api"
+displayName = "File Download Api"
 ```
 
 ### displayUrl
@@ -160,7 +164,7 @@ The `displayUrl` defines the firendly url that will be shown in the RestMagic re
 
 Example:
 ```scala
-displayUrl = "/restmagic/welcome"
+displayUrl = "/restmagic/filedownload"
 ```
 
 
