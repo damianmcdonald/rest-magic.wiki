@@ -153,7 +153,7 @@ validate = true
 
 RestMagic contains a registry detailing every mock service.
 
-The registry can be accessed at: protocol://hostname:port/restmagic/registry/registry.html.
+The registry can be accessed at: `protocol://hostname:port/restmagic/registry/registry.html`.
 
 The `displayName` defines the name that will be shown in the RestMagic registry for this mock.
 
@@ -168,7 +168,7 @@ displayName = "My Rest Api"
 
 RestMagic contains a registry detailing every mock service.
 
-The registry can be accessed at: protocol://hostname:port/restmagic/registry/registry.html.
+The registry can be accessed at: `protocol://hostname:port/restmagic/registry/registry.html`.
 
 The `displayUrl` defines the firendly url that will be shown in the RestMagic registry for this mock.
 
