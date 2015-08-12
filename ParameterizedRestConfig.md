@@ -156,15 +156,23 @@ dataMode = Inline()
 
 ### responseData
 
-`responseData` is a required parameter of type `String`.
+`responseData` is a required parameter of type `Map[String, String]`.
 
-It can either be literal content to be returned to the client or a file system path to a data stub.
+The Map structure is of format `(key -> value)` where key is the parameter captured from the url and data is the value that corresponds to the key.
+
+The value can either be literal content to be returned to the client or a file system path to a data stub.
 
 The `dataMode` parameter is used to define whether `responseData` is interpreted literally or as a file system path.
 
 Example:
 ```scala
-responseData = """<h1>Hello World</h1>"""
+responseData = Map(
+  "english" -> """{ "response": "Hello World" }""",
+  "turkish" -> """{ "response": "Merhaba Dunya" }""",
+  "italian" -> """{ "response": "Salve Mondo" }""",
+  "spanish" -> """{ "response": "Hola Mundo" }""",
+  "german" -> """{ "response": "Halo Welt" }"""
+),
 ```
 
 ### validate
