@@ -180,7 +180,9 @@ produces = `application/json`
 
 ### authenticateResponseData
 
-`authenticateResponseData` represents the literal response that will be returned following successful authentication.
+`authenticateResponseData` is a required parameter of type `String`. 
+
+It represents the literal response that will be returned following successful authentication.
 
 An authentication failure will result in a Http error code: 401.
 
@@ -191,7 +193,9 @@ authenticateResponseData = """{ "status": "authenticated" }"""
 
 ### authorizeResponseData
 
-`authorizeResponseData` represents the literal response that will be returned following successful authorization.
+`authorizeResponseData` is a required parameter of type `String`.
+
+It represents the literal response that will be returned following successful authorization.
 
 An authorization failure will result in a Http error code: 403.
 
