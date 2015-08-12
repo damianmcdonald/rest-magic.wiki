@@ -85,7 +85,7 @@ The `port` number that the RestMagic server will listen for requests.
 
 Static content is served from [src/main/resources/static](https://github.com/damianmcdonald/rest-magic/tree/master/src/main/resources/static).
 
-A route is defined to handle the default entry path into the application. The page that will be served when a user enters RestMagic is defined via the property `static.index`.
+A route is defined to handle the default entry path into the application. The page that will be served when a user enters the root of your RestMagic application is defined via the property `static.index`.
 
 An additonal route is defined to handle static content assets. A client attempting to connect to the path /assets will be served content from the [src/main/resources/static/assets](https://github.com/damianmcdonald/rest-magic/tree/master/src/main/resources/static/assets) directory.
 
@@ -95,7 +95,7 @@ Please see [action-figure-magic](https://github.com/damianmcdonald/action-figure
 
 For use cases that are not covered by these defaults, a specifc path can be declared to reference the [static](https://github.com/damianmcdonald/rest-magic/tree/master/src/main/resources/static) directory.
 
-Static content will not be accessible using the name defined in `static.path.name`.
+Static content will be accessible using the name defined in `static.path.name`.
 
 ### static.index
 
