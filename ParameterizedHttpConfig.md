@@ -80,47 +80,19 @@ httpMethod = GET
 
 ### apiPath
 
-`apiPath` is a required parameter of type [spray.routing.PathMatcher[String]](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.routing.PathMatcher).
+`apiPath` is a required parameter of type [spray.routing.PathMatcher0](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.routing.PathMatcher).
 
 Spray provides a powerful [Path Matching DSL](http://spray.io/documentation/1.2.2/spray-routing/path-directives/pathmatcher-dsl/). RestMagic uses this DSL to define the endpoints that will service requests.
 
-In the case of `ParameterizedRestConfig`, the `apiPath` is composed of *String* elements separated by the special */* character and ending with either `MATCH_PARAM` or `MATCH_ANY`.
-
-#### MATCH_PARAM
-
-`MATCH_PARAM` will capture the content that appears following the final */*.
-
-Consider the following: 
-
-```
-apiPath     = "restmagic" / "welcome" / MATCH_PARAM
-url request = http://localhost/restmagic/welcome/english
-```
-
-The `ParameterizedRestConfig` mock will capture the value *english* from this Url request, as the `MATCH_PARAM` directive declares that the value after the final */* should be captured.
-
-The value *english* will then be used as the Map entry key and the value that corresponds to this Map key (as defined in `responseData`) will be returned to the client.
-
-#### MATCH_ANY
-
-`MATCH_ANY` will match any content that appears following the final */*.
-
-Consider the following: 
-
-```
-apiPath     = "restmagic" / "welcome" / MATCH_ANY
-url request = http://localhost/restmagic/welcome/some/really/long/url
-```
-
-This Url request will be matched as the `MATCH_ANY` directive declares that *any* paths that appear after the final */* will be matched.
+In the case of `ParameterizedHttpConfig`, the `apiPath` is composed of *String* elements separated by the special */* character.
 
 Please note that it is not required to use a leading */* character.
 
-The test classes contained in [src/test/scala/com/github/damianmcdonald/restmagic/testapi](https://github.com/damianmcdonald/rest-magic/tree/master/src/test/scala/com/github/damianmcdonald/restmagic/testapi) contain many examples defining endpoints using [spray.routing.PathMatcher[String]](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.routing.PathMatcher).
+The test classes contained in [src/test/scala/com/github/damianmcdonald/restmagic/testapi](https://github.com/damianmcdonald/rest-magic/tree/master/src/test/scala/com/github/damianmcdonald/restmagic/testapi) containing many examples defining endpoints using [spray.routing.PathMatcher0].
 
 Example:
 ```scala
-apiPath = "restmagic" / "welcome" / MATCH_PARAM
+apiPath = "restmagic" / "character"
 ```
 
 ### produces
