@@ -1,6 +1,7 @@
 1. <a href="#overview">Overview</a>
 1. <a href="#declaration">Declaring a SimpleRestConfig</a>
-1. <a href="#principles">What Design Principles Underlie Hystrix?</a>
+1. <a href="#parameters">API Parameters</a>
+2. <a href="#parameters">API Parameters</a>
 
 <a name="overview" />
 ## Overview
@@ -58,3 +59,7 @@ This example will create a RESTful web service that:
 * accepts http verb `GET` requests
 * produces a response of the MIME type `text/html`
 * responds with the content &lt;h1&gt;Hello World&lt;/h1&gt;
+
+<a name="parameters" />
+## API Parameters
+
