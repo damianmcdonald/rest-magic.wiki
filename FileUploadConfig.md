@@ -5,7 +5,7 @@
 <a name="overview" />
 ## Overview
 
-`FileUploadConfig` creates an endpoint that accepts multipartform data containing a binary file and responds with one of the IANA MIME media types as defined in [MediaTypes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.MediaTypes$).
+`FileUploadConfig` creates an endpoint that accepts `multipart/form-data` containing a binary file and responds with one of the IANA MIME media types as defined in [MediaTypes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.MediaTypes$).
 
 `FileUploadConfig` supports the http verbs: `GET`, `POST`, `PUT`, `DELETE`.
 
@@ -55,7 +55,7 @@ This example will create a RESTful web service that:
 
   [http://locahost:8085/restmagic/fileupload](http://locahost:8085/restmagic/fileupload)
 * accepts http verb `POST` requests
-* expects a multipartform data containing a binary file where the binary file param is named *myfile*
+* expects a `multipart/form-data` submission containing a binary file where the multipart file name is *myfile*
 * produces a response of the MIME type `application/json`
 * responds with the content { "status": "success" }
 
@@ -126,7 +126,7 @@ dataMode = Inline()
 
 `fileParamName` is a required parameter of type `String`.
 
-It defines the name that will be used to refer to the binary file part of the multipartform data upload request.
+It defines the name that will be used to refer to the binary file part of the `multipart/form-data` upload submission.
 
 ### responseData
 
