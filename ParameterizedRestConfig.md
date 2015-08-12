@@ -92,9 +92,10 @@ In the case of `ParameterizedRestConfig`, the `apiPath` is composed of *String* 
 
 For example, consider the following: 
 
-apiPath = "restmagic" / "welcome" / MATCH_PARAM
-
+```
+apiPath =     "restmagic" / "welcome" / MATCH_PARAM
 url request = http://localhost/restmagic/welcome/english
+```
 
 The `ParameterizedRestConfig` mock will capture the value *english* from this Url request, as the `MATCH_PARAM` directive declares that the value after the final */* should be captured.
 
@@ -106,9 +107,10 @@ The value *english* will then be used as the Map entry key and the value that co
 
 For example, consider the following: 
 
-apiPath = "restmagic" / "welcome" / MATCH_ANY
-
+```
+apiPath =     "restmagic" / "welcome" / MATCH_ANY
 url request = http://localhost/restmagic/welcome/some/really/long/url/path/to/resources
+```
 
 This Url request will be matched as the `MATCH_ANY` directive declares that *any* paths that appear after the final `apiPath` */* will be matched.
 
