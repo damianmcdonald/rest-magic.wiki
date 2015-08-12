@@ -140,14 +140,14 @@ produces = `application/json`
 
 `dataMode` is a required parameter of type [com.github.damianmcdonald.restmagic.configurators.DataModeType](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/configurators/MockApiConfig.scala).
 
-Valid `DataModeType`'s that are supported by `SimpleRestConfig` are:
+Valid `DataModeType`'s that are supported are:
 
 * `Inline`
 
-  This mode will result in the `SimpleRestConfig` mock returning the literal data defined by the   `responseData` parameter.
+  This mode will result in the mock returning the literal data defined by the `responseData` parameter.
 * `FileStub`
 
-  This mode will result in the `SimpleRestConfig` mock interpreting the data defined by the `responseData` parameter as a file system path to a data stub. The content of the file will be loaded and optionally validated if the `validate` parameter is set to `true`. The mock will return the content of the file as the response to the client.
+  This mode will result in the mock interpreting the data defined by the `responseData` parameter as a file system path to a data stub. The content of the file will be loaded and optionally validated if the `validate` parameter is set to `true`. The mock will return the content of the file as the response to the client.
 
 Example:
 ```scala
