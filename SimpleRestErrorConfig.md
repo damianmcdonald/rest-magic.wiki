@@ -95,7 +95,7 @@ This is the Http error status code that will be returned to the client.
 
 `errorMessage` is a required parameter of type `String`.
 
-This is the error text message that will be included with the Http error status code that will be returned to the client.
+This is the error text message that will be included with the Http error status code to be returned to the client.
 
 ### displayName
 
