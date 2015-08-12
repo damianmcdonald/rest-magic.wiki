@@ -16,7 +16,7 @@ The demo project [action-figure-magic](https://github.com/damianmcdonald/action-
 <a name="declaration" />
 ## Declaring a SimpleRestConfig
 	
-`com.github.damianmcdonald.restmagic.configurators.SimpleRestConfig`
+[com.github.damianmcdonald.restmagic.configurators.SimpleRestConfig](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/configurators/SimpleRestConfig.scala)
 
 ```scala
 import com.github.damianmcdonald.restmagic.configurators.DataMode._
