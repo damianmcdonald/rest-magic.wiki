@@ -40,7 +40,7 @@ class MyMockApi extends RegistrableMock with ConfiguratorUtils {
     ),
     serveMode = ByParam(),
     displayName = "Parameterized Rest Error",
-    displayUrl = ""restmagic/parameterizedrest/error/{{errorId}}"
+    displayUrl = "restmagic/parameterizedrest/error/{{errorId}}"
   )
 
   def getApiConfig: List[RootApiConfig] = {
