@@ -5,14 +5,14 @@
 <a name="overview" />
 ## Overview
 
-`FileUploadErrorConfig` creates an endpoint that does not support parameters and responds with one of the Http Status Codes as defined in [StatusCodes](http://spray.io/documentation/1.1-SNAPSHOT/api/index.html#spray.http.StatusCodes$).
+`FileUploadErrorConfig` creates an endpoint that accepts `multipart/form-data` containing a binary file and responds with one of the Http Status Codes as defined in [StatusCodes](http://spray.io/documentation/1.1-SNAPSHOT/api/index.html#spray.http.StatusCodes$).
 
-`SimpleRestErrorConfig` supports the http verbs: `GET`, `POST`, `PUT`, `DELETE`.
+`FileUploadErrorConfig` supports the http verbs: `GET`, `POST`, `PUT`, `DELETE`.
 
 <a name="declaration" />
-## Declaring a SimpleRestErrorConfig
+## Declaring a FileUploadErrorConfig
 	
-[com.github.damianmcdonald.restmagic.configurators.SimpleRestErrorConfig](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/configurators/SimpleRestErrorConfig.scala)
+[com.github.damianmcdonald.restmagic.configurators.FileUploadErrorConfig](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/configurators/FileUploadErrorConfig.scala)
 
 ```scala
 import com.github.damianmcdonald.restmagic.configurators._
@@ -21,24 +21,26 @@ import com.github.damianmcdonald.restmagic.configurators.ServeMode._
 import com.github.damianmcdonald.restmagic.configurators.SimpleRestConfig
 import com.github.damianmcdonald.restmagic.system.RegistrableMock
 import spray.http.MediaTypes._
+import spray.http.StatusCodes
 import spray.routing.Directives._
 import spray.http.StatusCodes._
 import spray.http.HttpMethods._
 
 class MyMockApi extends RegistrableMock {
 
-  private val simpleRestErrorApi = SimpleRestErrorConfig(
-    httpMethod = GET,
-    apiPath = "restmagic" / "simplerest" / "error",
-    errorCode = InternalServerError,
-    errorMessage = "Example of 500 Internal Server Error from RestMagic",
-    displayName = "Simple Rest Error example",
-    displayUrl = "restmagic/simplerest/error"
+  private val fileUploadErrorApi = FileUploadErrorConfig(
+    httpMethod = POST,
+    apiPath = "restmagic" / "fileupload" / "error",
+    errorCode = StatusCodes.InternalServerError,
+    errorMessage = "File upload has failed!",
+    fileParamName = "myfile",
+    displayName = "File Upload Error example",
+    displayUrl = "/restmagic/fileupload/error"
   )
 
   def getApiConfig: List[RootApiConfig] = {
     List(
-      simpleRestErrorApi
+      fileUploadErrorApi
     )
   }
 
@@ -49,10 +51,10 @@ This example will create a RESTful web service that:
 
 * creates an endpoint at 
 
-  [http://locahost:8085/restmagic/simplerest/error](http://locahost:8085/restmagic/simplerest/error)
-* accepts http verb `GET` requests
-* produces a Http error with a status code of 500
-* responds with the error message text; Example of 500 Internal Server Error from RestMagic
+  [http://locahost:8085/restmagic/fileupload/error](http://locahost:8085/restmagic/fileupload/error)
+* accepts http verb `POST` requests
+* expects a `multipart/form-data` submission containing a binary file where the multipart file name is *myfile*
+* produces a Http error 500 with a message text of *File upload has failed!*
 
 <a name="parameters" />
 ## API Parameters
@@ -74,7 +76,7 @@ httpMethod = GET
 
 Spray provides a powerful [Path Matching DSL](http://spray.io/documentation/1.2.2/spray-routing/path-directives/pathmatcher-dsl/). RestMagic uses this DSL to define the endpoints that will service requests.
 
-In the case of `SimpleRestErrorConfig`, the `apiPath` is composed of *String* elements separated by the special */* character.
+The `apiPath` is composed of *String* elements separated by the special */* character.
 
 Please note that it is not required to use a leading */* character.
 
@@ -96,6 +98,16 @@ This is the Http error status code that will be returned to the client.
 `errorMessage` is a required parameter of type `String`.
 
 This is the error text message that will be included with the Http error status code to be returned to the client.
+
+### fileParamName
+
+`fileParamName` is a required parameter of type `String`.
+
+It defines the name that will be used to refer to the binary file part of the `multipart/form-data` upload submission.
+
+```
+fileParamName = "myfile"
+```
 
 ### displayName
 
