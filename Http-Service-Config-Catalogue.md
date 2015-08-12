@@ -9,6 +9,7 @@ Core Configurations
 1. <a href="#ParameterizedHttpConfig">ParameterizedHttpConfig</a>
 1. <a href="#FileUploadConfig">FileUploadConfig</a>
 1. <a href="#FileDownloadConfig">FileDownloadConfig</a>
+1. <a href="#AuthenticateConfig">AuthenticateConfig</a>
 
 Error Configurations
 
