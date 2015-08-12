@@ -129,7 +129,7 @@ dataMode = Inline()
 It defines the name that will be used to refer to the binary file part of the `multipart/form-data` upload submission.
 
 ```
-fileParamName = "myfile",
+fileParamName = "myfile"
 ```
 
 ### responseData
