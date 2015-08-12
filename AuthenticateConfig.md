@@ -107,7 +107,7 @@ See `securePathPrefix`.
 
 The supplied credentials will be validated against the `credentials` Map.
 
-An authorization failure will result in a Http error code: 401.
+An authentication failure will result in a Http error code: 401.
 
 The path is appended to the path already defined by `securePathPrefix`.
 
@@ -145,11 +145,25 @@ It takes the format `(username -> password)`.
 
 The `credentials` map is used to validate the provided Http Basic Authentication credentials.
 
+Example:
+```scala
+credentials = Map(
+                  "luke" -> "12345", 
+                  "han" -> "qwerty", 
+                  "yoda" -> "654321"
+              )
+```
+
 ### authorizedUsers
 
 `authorizedUsers` is a required parameter of type [List[String]].
 
 It contains the names of the users (from the `credentials` map) that are authorized to access the endpoint defined by `authorizePath`.
+
+Example:
+```scala
+authorizedUsers = List("luke", "yoda")
+```
 
 ### produces
 
@@ -164,48 +178,26 @@ Example:
 produces = `application/json`
 ```
 
-### dataMode
+### authenticateResponseData
 
-`dataMode` is a required parameter of type [com.github.damianmcdonald.restmagic.configurators.DataModeType](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/configurators/MockApiConfig.scala).
+`authenticateResponseData` represents the literal response that will be returned following successful authentication.
 
-Supported `DataModeType`'s:
-
-* `Inline`
-
-  This mode will result in the mock returning the literal data defined by the `responseData` parameter.
-* `FileStub`
-
-  This mode will result in the mock interpreting the data defined by the `responseData` parameter as a file system path to a data stub. The content of the file will be loaded and optionally validated if the `validate` parameter is set to `true`. The mock will return the content of the file as the response to the client.
+An authentication failure will result in a Http error code: 401.
 
 Example:
 ```scala
-dataMode = Inline()
+authenticateResponseData = """{ "status": "authenticated" }"""
 ```
 
-### responseData
+### authorizeResponseData
 
-`responseData` is a required parameter of type `String`.
+`authorizeResponseData` represents the literal response that will be returned following successful authorization.
 
-It can either be literal content to be returned to the client or a file system path to a data stub.
-
-The `dataMode` parameter is used to define whether `responseData` is interpreted literally or as a file system path.
+An authorization failure will result in a Http error code: 403.
 
 Example:
 ```scala
-responseData = """<h1>Hello World</h1>"""
-```
-
-### validate
-
-`validate` is an optional parameter of type `Boolean`.
-
-The `validate` parameter is used to define whether the data contained within `responseData` (either the literal content or the content of the referenced data stub) should be structurally validated.
-
-Only JSON, XML and HTML formats support validation.
-
-Example:
-```scala
-validate = true
+authorizeResponseData = """{ "status": "authorized" }"""
 ```
 
 ### displayName
@@ -239,7 +231,7 @@ The `displayUrl` defines the firendly url that will be shown in the RestMagic re
 
 Example:
 ```scala
-displayUrl = "/restmagic/welcome"
+displayUrl = "/restmagic/logon"
 ```
 
 
