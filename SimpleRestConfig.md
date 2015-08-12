@@ -43,11 +43,6 @@ class MyMockApi extends RegistrableMock with ConfiguratorUtils {
     displayUrl = "/restmagic/welcome"
   )
 
-  /**
-   * The RegistrableMock trait requires the implementation of getApiConfig.
-   * This method returns a List containing all of the api configurations
-   * to be transformed into web services.
-   */
   override def getApiConfig = {
     List(
       simpleRestApi,
