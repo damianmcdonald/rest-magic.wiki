@@ -24,7 +24,7 @@ Error Configurations
 
 **Description**:
 
-Creates a simple endpoint that does not support parameters and responds with one of the IANA MIME media types as defined in (https://github.com/spray/spray/blob/master/spray-http/src/main/scala/spray/http/MediaType.scala)[[MediaTypes]].
+Creates a simple endpoint that does not support parameters and responds with one of the IANA MIME media types as defined in [[MediaTypes]](https://github.com/spray/spray/blob/master/spray-http/src/main/scala/spray/http/MediaType.scala).
 
 **Config Object**:
 	
