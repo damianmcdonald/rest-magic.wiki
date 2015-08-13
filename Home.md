@@ -5,7 +5,7 @@
 <a name="what" />
 ## What Is RestMagic?
 
-It is an abstraction layer that sits above the Spray/AKKA frameworks and provides developers with the ability to declaritively create RESTful web service mocks.
+It is an abstraction layer that sits above the Spray/AKKA frameworks and provides developers with the ability to declaratively create RESTful web service mocks.
 
 It comes bundled with several pre-configured HTTP services that should cover most development needs.
 
