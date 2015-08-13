@@ -5,7 +5,7 @@
 <a name="overview" />
 ## Overview
 
-`SimpleRestConfig`:
+SimpleRestConfig:
 
 * creates a simple endpoint that does not support parameters.
 * supports the http verbs: `GET`, `POST`, `PUT`, `DELETE`.
