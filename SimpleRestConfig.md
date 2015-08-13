@@ -86,7 +86,7 @@ The `apiPath` is composed of *String* elements separated by the special */* char
 
 Please note that it is not required to use a leading */* character.
 
-The test classes in [src/test/scala/com/github/damianmcdonald/restmagic/testapi](https://github.com/damianmcdonald/rest-magic/tree/master/src/test/scala/com/github/damianmcdonald/restmagic/testapi) contain examples defining endpoints using [spray.routing.PathMatcher0].
+The test classes in [testapi](https://github.com/damianmcdonald/rest-magic/tree/master/src/test/scala/com/github/damianmcdonald/restmagic/testapi) contain examples defining endpoints using [spray.routing.PathMatcher0].
 
 Example:
 ```scala
