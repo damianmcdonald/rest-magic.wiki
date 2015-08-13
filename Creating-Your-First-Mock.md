@@ -15,7 +15,7 @@ import spray.http.HttpMethods._
 import spray.http.MediaTypes._
 import spray.routing.Directives._
 
-(1) -- Mixin traits RegistrableMock and ConfiguratorUtils
+(1) -- Mix in traits RegistrableMock and ConfiguratorUtils
 class MyMockApi extends RegistrableMock with ConfiguratorUtils {
 
   (2) -- Create the web service config declaration
@@ -42,7 +42,7 @@ class MyMockApi extends RegistrableMock with ConfiguratorUtils {
 
 There are 3 points of interest in this class file to be examined.
 
-1. Mixin traits `RegistrableMock` and `ConfiguratorUtils`
+1. Mix in traits `RegistrableMock` and `ConfiguratorUtils`
 
    To get started creating mocked web services, you need to create a class that mixes in the traits:
     * `com.github.damianmcdonald.restmagic.system.RegistrableMock`
