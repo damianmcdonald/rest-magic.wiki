@@ -58,15 +58,15 @@ RestMagic supports two different approaches to Front-End development.
 
 ### RestMagic as API provider only
 
-The *RestMagic as API provider only* approach means that the static content assets (html, js, css, images etc.) of your Front-End development are not hosted in or served by RestMagic.
+The *RestMagic as API provider only* approach means that the static content assets of your Front-End (html, js, css, images etc.) are not hosted in or served by RestMagic.
 
-Your Front-End assets could be running in a different web server or simply executing from the file system.
+Your Front-End assets could be running in a different web server or directly from the file system.
 
 RestMagic supports CORS (Cross-origin resource sharing), which means that your resource requests do not have to come from the same origin.
 
 Just bear in mind that some browsers enforce the *same-origin policy*, overriding the behaviour of RestMagic.
 
-In these cases you will need to configure your browser in such a way to allow CORS requests.
+In these cases you will need to configure your browser in such a way as to allow CORS requests.
 
 Nick Raboy's [blog post](https://blog.nraboy.com/2014/08/bypass-cors-errors-testing-apis-locally/) gives some pointers for enabling CORS support in various browsers.
 
