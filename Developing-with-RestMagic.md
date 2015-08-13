@@ -14,7 +14,7 @@ It supports the following features:
 * Starting and stopping your application in the background of your interactive SBT shell (in a forked JVM)
 * Triggered restart: automatically restart your application as soon as some of its sources have been changed
 
-### Starting RestMagic
+### Start RestMagic
 
 1) Browse to the root of your RestMagic project
 ```` 
@@ -31,7 +31,7 @@ $ sbt
 > re-start
 ```
 
-### Starting RestMagic
+### Stop RestMagic
 
 From the sbt console, stop RestMagic
 ```` 
