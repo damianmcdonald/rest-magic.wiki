@@ -76,9 +76,9 @@ The [Using CORS tutorial](http://www.html5rocks.com/en/tutorials/cors/) by the g
 
 The *RestMagic as API provider and content server* approach means that the static content assets of your Front-End (html, js, css, images etc.) are hosted by RestMagic.
 
-Please see the [[Configuration]] pages for details on the conventions used by RestMagic for static content.
+Please see the [[Configuration]] page for details on the conventions used by RestMagic for static content.
 
-The [action-figure-magic](https://github.com/damianmcdonald/action-figure-magic) demo project uses the *RestMagic as API provider and content server* approach and shows how content should be structured and layed out when usign this approach.
+The [action-figure-magic](https://github.com/damianmcdonald/action-figure-magic) demo project uses the *RestMagic as API provider and content server* approach and demonstrates how content should be structured and layed out when using this approach.
 
 
 
