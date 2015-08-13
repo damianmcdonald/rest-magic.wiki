@@ -89,15 +89,15 @@ httpMethod = GET
 
 Spray provides a powerful [Path Matching DSL](http://spray.io/documentation/1.2.2/spray-routing/path-directives/pathmatcher-dsl/). RestMagic uses this DSL to define the endpoints that will service requests.
 
-In the case of `ParameterizedHttpConfig`, the `apiPath` is composed of *String* elements separated by the special */* character.
+The `apiPath` is composed of *String* elements separated by the special */* character.
 
 Please note that it is not required to use a leading */* character.
 
-The test classes contained in [src/test/scala/com/github/damianmcdonald/restmagic/testapi](https://github.com/damianmcdonald/rest-magic/tree/master/src/test/scala/com/github/damianmcdonald/restmagic/testapi) containing many examples defining endpoints using [spray.routing.PathMatcher0].
+The test classes in [testapi](https://github.com/damianmcdonald/rest-magic/tree/master/src/test/scala/com/github/damianmcdonald/restmagic/testapi) contain examples defining endpoints using [spray.routing.PathMatcher0](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.routing.PathMatcher).
 
 Example:
 ```scala
-apiPath = "restmagic" / "character"
+apiPath = "restmagic" / "example" / "path"
 ```
 
 ### produces
@@ -115,7 +115,7 @@ produces = `application/json`
 
 ### dataMode
 
-`dataMode` is a required parameter of type [com.github.damianmcdonald.restmagic.configurators.DataModeType](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/configurators/MockApiConfig.scala).
+`dataMode` is a required parameter of type [DataModeType](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/configurators/MockApiConfig.scala).
 
 Supported `DataModeType`:
 
@@ -125,7 +125,7 @@ Supported `DataModeType`:
 
 * `FileStub`
 
-  This mode will result in the mock interpreting the data defined by the `responseData` parameter as a file system path to a data stub. The content of the file will be loaded and optionally validated if the `validate` parameter is set to `true`. The mock will return the content of the file as the response to the client.
+  This mode will result in the mock interpreting the data defined by the `responseData` parameter as a file system path. The content of the file will be loaded and optionally validated if the `validate` parameter is set to `true`. The mock will return the content of the file as the response to the client. See [[Configuration]] to learn how RestMagic handles file resource locations.
 
 Example:
 ```scala
@@ -138,7 +138,7 @@ dataMode = Inline()
 
 The Map structure is of format `(key -> value)` where key is the parameter captured from the url (see `apiPath`) and data is the value that corresponds to the key.
 
-The value can either be literal content to be returned to the client or a file system path to a data stub.
+The value can either be literal content to be returned to the client or a file system path.
 
 The `dataMode` parameter is used to define whether `responseData` is interpreted literally or as a file system path.
 
@@ -159,11 +159,11 @@ responseData = Map(
 
 It defines the named query string/form data parameter that will be captured from the Url.
 
-When the `serveMode` is set to `ByParam`, the caputred value will be used as the Map key to retrieve the value to be returned.
+When the `serveMode` is set to `ByParam`, the captured value will be used as the Map key to retrieve the value to be returned.
 
 ### serveMode
 
-`serveMode` is a required parameter of type [com.github.damianmcdonald.restmagic.configurators.ServeModeType](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/configurators/MockApiConfig.scala).
+`serveMode` is a required parameter of type [ServeModeType](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/configurators/MockApiConfig.scala).
 
 Supported `ServeModeType`:
 
@@ -177,7 +177,11 @@ Supported `ServeModeType`:
 
 * `ByParam`
 
-  This mode will result in the mock returning the `responseData` Map value where the captured parameter value equals the `responseData` Map Key.
+  This mode will result in the mock returning the `responseData` Map value where the captured parameter value corresponds to the `responseData` Map key.
+
+* `CustomStrategy(strategy: (String, Map[String, String]) => String)`
+
+  This mode wil result in the mock applying the `strategy` function to the captured parameter value and `responseData` Map. This mode can be used when custom behaviour is required.
 
 Example:
 ```scala
@@ -186,7 +190,7 @@ dataMode = ByParam()
 
 ### formMode
 
-`formMode` is a required parameter of type [com.github.damianmcdonald.restmagic.configurators.FormModeType](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/configurators/MockApiConfig.scala).
+`formMode` is a required parameter of type [FormModeType](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/configurators/MockApiConfig.scala).
 
 Supported `FormModeType`:
 
@@ -237,7 +241,7 @@ The registry can be accessed at:
 
 [http://localhost:8085/restmagic/registry/registry.html](http://localhost:8085/restmagic/registry/registry.html)
 
-The `displayName` defines the name that will be shown in the RestMagic registry for this mock.
+The `displayName` defines the name that will be shown in the RestMagic registry.
 
 Example:
 ```scala
@@ -254,11 +258,11 @@ The registry can be accessed at:
 
 [http://localhost:8085/restmagic/registry/registry.html](http://localhost:8085/restmagic/registry/registry.html)
 
-The `displayUrl` defines the firendly url that will be shown in the RestMagic registry for this mock.
+The `displayUrl` defines the friendly url that will be shown in the RestMagic registry.
 
 Example:
 ```scala
-displayUrl = "/restmagic/character"
+displayUrl = "/restmagic/example/path"
 ```
 
 
