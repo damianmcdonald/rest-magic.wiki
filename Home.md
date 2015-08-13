@@ -1,6 +1,5 @@
 1. <a href="#what">What Is RestMagic?</a>
 1. <a href="#problem">What Problem Does RestMagic Solve?</a>
-1. <a href="#starting">Getting Started</a>
 
 <a name="what" />
 ## What Is RestMagic?
@@ -39,32 +38,7 @@ This is where RestMagic enters the picture. The intention is that back-end servi
 
 To put this into a real world context, take a look at [action-figure-magic](https://github.com/damianmcdonald/action-figure-magic). This is a demo application that uses RestMagic to mock RESTful web services in order to create a fictitious website.
 
-<a name="starting" />
-## Getting Started
-
-1. Git-clone this repository.
-
-	```$ git clone git://github.com/damianmcdonald/rest-magic.git my-project```
-
-2. Change directory into your clone:
-
-	```$ cd my-project```
-
-3. Launch SBT:
-
-	```$ sbt```
-
-4. Compile and test everything:
-
-	```> test```
-
-5. Start the application:
-
-	```> re-start```
-
-6. Start hacking on `src/main/scala/com/github/damianmcdonald/restmagic/MyMockApi.scala`
-
-Next steps: [[Creating Your First Mock]]
+Next steps: [[Getting Started]]
 
 
 
