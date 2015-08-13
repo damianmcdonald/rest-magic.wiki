@@ -4,7 +4,7 @@
 <a name="app-conf" />
 ## application.conf
 
-Configuration of RestMagic takes place via [src/main/resources/application.conf](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/resources/application.conf)
+Configuration of RestMagic is performed via [src/main/resources/application.conf](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/resources/application.conf)
 
 ```properties
 # configuration options for rest-magic application
