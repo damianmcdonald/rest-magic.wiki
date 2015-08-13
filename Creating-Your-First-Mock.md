@@ -74,3 +74,5 @@ There are 3 points of interest in this class file to be examined.
    **Don't forget** to add your service configuration objects to the List otherwise they will not be created!
    
 Now that you know the basics about creating Web Service Mocks in RestMagic, you are ready to learn about the various [web service configuration types](Web-Service-Config-Catalogue) available that will allow you to create the mocked API that you require.
+
+Next step: [[Configuration]]
