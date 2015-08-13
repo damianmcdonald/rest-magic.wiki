@@ -7,7 +7,12 @@
 
 `SimpleRestConfig` creates a simple endpoint that does not support parameters and responds with one of the IANA MIME media types as defined in [MediaTypes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.MediaTypes$).
 
-`SimpleRestConfig` supports the http verbs: `GET`, `POST`, `PUT`, `DELETE`.
+`SimpleRestConfig`:
+
+* creates a simple endpoint that does not support parameters.
+* supports the http verbs: `GET`, `POST`, `PUT`, `DELETE`.
+* responds with one of the IANA MIME media types as defined in [MediaTypes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.MediaTypes$).
+* responds with literal content or the content of a file stub.
 
 The demo project [action-figure-magic](https://github.com/damianmcdonald/action-figure-magic) makes use of `SimpleRestConfig` mocks, an example of which can be seen [at this endpoint](TODO_HEROKU_APP_LINK). 
 
