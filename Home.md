@@ -25,8 +25,8 @@ This declaration results in a RESTful web service that:
 
 * creates an endpoint at `/restmagic/helloworld`
 * accepts `GET`requests
-* responds with the MIME type; application/json
-* responds with the literal value; { "response": "Hello World" }
+* responds with the MIME type; `application/json`
+* responds with the literal value; `{ "response": "Hello World" }`
 
 <a name="problem" />
 ## What Problem Does RestMagic Solve?
