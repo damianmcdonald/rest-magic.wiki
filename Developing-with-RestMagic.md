@@ -31,5 +31,11 @@ $ sbt
 > re-start
 ```
 
+### Starting RestMagic
+
+From the sbt console, stop RestMagic
+```` 
+> re-stop
+```
 
 
