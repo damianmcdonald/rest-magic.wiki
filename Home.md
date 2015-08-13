@@ -38,7 +38,7 @@ This is where RestMagic enters the picture. The intention is that back-end servi
 
 To put this into a real world context, take a look at [action-figure-magic](https://github.com/damianmcdonald/action-figure-magic). This is a demo application that uses RestMagic to mock RESTful web services in order to create a fictitious website.
 
-Next steps: [[Getting Started]]
+Next step: [[Getting Started]]
 
 
 
