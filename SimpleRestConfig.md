@@ -7,7 +7,7 @@
 
 SimpleRestConfig:
 
-* creates a simple endpoint that does not support parameters.
+* creates an endpoint that does not support parameters.
 * supports the http verbs: `GET`, `POST`, `PUT`, `DELETE`.
 * responds with one of the IANA MIME media types as defined in [MediaTypes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.MediaTypes$).
 * responds with literal content or the content of a file stub.
