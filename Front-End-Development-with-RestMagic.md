@@ -72,6 +72,13 @@ Nick Raboy's [blog post](https://blog.nraboy.com/2014/08/bypass-cors-errors-test
 
 The [Using CORS tutorial](http://www.html5rocks.com/en/tutorials/cors/) by the guys over at *html5rocks* is also a good read to bring you up to speed with CORS.
 
+### RestMagic as API provider and content server
+
+The *RestMagic as API provider and content server* approach means that the static content assets of your Front-End (html, js, css, images etc.) are hosted by RestMagic.
+
+Please see the [[Configuration]] pages for details on the conventions used by RestMagic for static content.
+
+The [action-figure-magic](https://github.com/damianmcdonald/action-figure-magic) demo project uses the *RestMagic as API provider and content server* approach and shows how content should be structured and layed out when usign this approach.
 
 
 
