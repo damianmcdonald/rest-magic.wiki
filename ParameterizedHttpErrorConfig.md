@@ -5,9 +5,11 @@
 <a name="overview" />
 ## Overview
 
-`ParameterizedHttpErrorConfig` is used to create an endpoint that supports a single parameter (either as a query string parameter or as part of form data) and responds with one of the Http Status Codes as defined in [StatusCodes](http://spray.io/documentation/1.1-SNAPSHOT/api/index.html#spray.http.StatusCodes$).
+ParameterizedHttpErrorConfig:
 
-`ParameterizedHttpErrorConfig` supports the http verbs: `GET`, `POST`, `PUT`, `DELETE`. 
+* creates an endpoint that supports a single parameter (either as a query string parameter or as part of form data).
+* supports the http verbs: `GET`, `POST`, `PUT`, `DELETE`.
+* responds with one of the Http Status Codes as defined in [StatusCodes](http://spray.io/documentation/1.1-SNAPSHOT/api/index.html#spray.http.StatusCodes$).
 
 <a name="declaration" />
 ## Declaring a ParameterizedHttpErrorConfig
@@ -15,17 +17,16 @@
 [com.github.damianmcdonald.restmagic.configurators.ParameterizedHttpErrorConfig](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/configurators/ParameterizedHttpErrorConfig.scala)
 
 ```scala
-import com.github.damianmcdonald.restmagic.configurators.FormMode.{ ByFormData, ByQueryString }
 import com.github.damianmcdonald.restmagic.configurators._
-import com.github.damianmcdonald.restmagic.configurators.DataMode._
+import com.github.damianmcdonald.restmagic.configurators.FormMode._
 import com.github.damianmcdonald.restmagic.configurators.ServeMode._
+import com.github.damianmcdonald.restmagic.configurators.utils.ConfiguratorUtils
 import com.github.damianmcdonald.restmagic.system.RegistrableMock
 import spray.http.HttpMethods._
-import spray.http.MediaTypes._
-import spray.routing.Directives._
 import spray.http.StatusCodes._
+import spray.routing.Directives._
 
-class MyMockApi extends RegistrableMock {
+class MyMockApi extends RegistrableMock with ConfiguratorUtils {
 
   private val parameterizedHttpErrorConfigApi = ParameterizedHttpErrorConfig(
     httpMethod = POST,
@@ -59,7 +60,7 @@ This example will create a RESTful web service that:
 
   [http://localhost:8085/restmagic/parameterizedhttp/error](http://localhost:8085/restmagic/parameterizedhttp/error)
 * accepts http verb `POST` requests with FormData containing a parameter named *errorId*
-* responds with the Http error code contained in the `responseData` Map where the supplied *errorId* value equals the Map entry key.
+* responds with the Http error code contained in the `responseData` Map where the supplied *errorId* value equals a Map key.
 
 <a name="parameters" />
 ## API Parameters
@@ -81,15 +82,15 @@ httpMethod = GET
 
 Spray provides a powerful [Path Matching DSL](http://spray.io/documentation/1.2.2/spray-routing/path-directives/pathmatcher-dsl/). RestMagic uses this DSL to define the endpoints that will service requests.
 
-In the case of `ParameterizedHttpConfig`, the `apiPath` is composed of *String* elements separated by the special */* character.
+The `apiPath` is composed of *String* elements separated by the special */* character.
 
 Please note that it is not required to use a leading */* character.
 
-The test classes contained in [src/test/scala/com/github/damianmcdonald/restmagic/testapi](https://github.com/damianmcdonald/rest-magic/tree/master/src/test/scala/com/github/damianmcdonald/restmagic/testapi) containing many examples defining endpoints using [spray.routing.PathMatcher0].
+The test classes in [testapi](https://github.com/damianmcdonald/rest-magic/tree/master/src/test/scala/com/github/damianmcdonald/restmagic/testapi) contain examples defining endpoints using [spray.routing.PathMatcher0](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.routing.PathMatcher).
 
 Example:
 ```scala
-apiPath = "restmagic" / "character"
+apiPath = "restmagic" / "example" / "path"
 ```
 
 ### responseData
@@ -115,11 +116,11 @@ responseData = Map(
 
 It defines the named query string/form data parameter that will be captured from the Url.
 
-When the `serveMode` is set to `ByParam`, the caputred value will be used as the Map key to retrieve the value to be returned.
+When the `serveMode` is set to `ByParam`, the captured value will be used as the Map key to retrieve the value to be returned.
 
 ### serveMode
 
-`serveMode` is a required parameter of type [com.github.damianmcdonald.restmagic.configurators.ServeModeType](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/configurators/MockApiConfig.scala).
+`serveMode` is a required parameter of type [ServeModeType](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/configurators/MockApiConfig.scala).
 
 Supported `ServeModeType`:
 
@@ -133,7 +134,11 @@ Supported `ServeModeType`:
 
 * `ByParam`
 
-  This mode will result in the mock returning the `responseData` Map value where the captured parameter value equals the `responseData` Map Key.
+  This mode will result in the mock returning the `responseData` Map value where the captured parameter value corresponds to the `responseData` Map key.
+
+* `CustomStrategy(strategy: (String, Map[String, String]) => String)`
+
+  This mode wil result in the mock applying the `strategy` function to the captured parameter value and `responseData` Map. This mode can be used when custom behaviour is required.
 
 Example:
 ```scala
@@ -142,7 +147,7 @@ dataMode = ByParam()
 
 ### formMode
 
-`formMode` is a required parameter of type [com.github.damianmcdonald.restmagic.configurators.FormModeType](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/configurators/MockApiConfig.scala).
+`formMode` is a required parameter of type [FormModeType](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/configurators/MockApiConfig.scala).
 
 Supported `FormModeType`:
 
@@ -180,7 +185,7 @@ The registry can be accessed at:
 
 [http://localhost:8085/restmagic/registry/registry.html](http://localhost:8085/restmagic/registry/registry.html)
 
-The `displayName` defines the name that will be shown in the RestMagic registry for this mock.
+The `displayName` defines the name that will be shown in the RestMagic registry.
 
 Example:
 ```scala
@@ -197,11 +202,11 @@ The registry can be accessed at:
 
 [http://localhost:8085/restmagic/registry/registry.html](http://localhost:8085/restmagic/registry/registry.html)
 
-The `displayUrl` defines the firendly url that will be shown in the RestMagic registry for this mock.
+The `displayUrl` defines the friendly url that will be shown in the RestMagic registry.
 
 Example:
 ```scala
-displayUrl = "/restmagic/character"
+displayUrl = "/restmagic/example/path"
 ```
 
 
