@@ -1,4 +1,4 @@
-## Web Service Configuration Catalogue
+## Http Service Configuration Catalogue
 
 RestMagic provides a catalogue of Http service configurations that are intended to cover all (hopefully!) of your API needs.
 
