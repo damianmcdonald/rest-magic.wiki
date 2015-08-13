@@ -20,16 +20,15 @@ The demo project [action-figure-magic](https://github.com/damianmcdonald/action-
 [com.github.damianmcdonald.restmagic.configurators.ParameterizedRestConfig](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/configurators/ParameterizedRestConfig.scala)
 
 ```scala
+import com.github.damianmcdonald.restmagic.configurators._
 import com.github.damianmcdonald.restmagic.configurators.DataMode._
 import com.github.damianmcdonald.restmagic.configurators.ServeMode._
-import com.github.damianmcdonald.restmagic.configurators._
+import com.github.damianmcdonald.restmagic.configurators.utils.ConfiguratorUtils
 import com.github.damianmcdonald.restmagic.system.RegistrableMock
-import com.github.damianmcdonald.restmagic.configurators.FormMode.{ ByFormData, ByQueryString }
 import spray.http.HttpMethods._
 import spray.http.MediaTypes._
 import spray.routing.Directives._
 import spray.http.StatusCodes._
-import com.github.damianmcdonald.restmagic.configurators.utils.ConfiguratorUtils
 
 class MyMockApi extends RegistrableMock with ConfiguratorUtils {
 
