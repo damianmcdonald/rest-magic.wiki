@@ -67,7 +67,7 @@ This example will create a RESTful web service that:
   [http://localhost:8085/restmagic/welcome/{{parameter}}](http://localhost:8085/restmagic/welcome/{{parameter}})
 * accepts http verb `GET` requests
 * produces a response of the MIME type `application/json`
-* responds with the content contained in the `responseData` Map where the supplied *parameter* value equals the Map entry key.
+* responds with the content contained in the `responseData` Map where the supplied *parameter* value equals a Map key.
 
 <a name="parameters" />
 ## API Parameters
