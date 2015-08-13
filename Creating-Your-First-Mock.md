@@ -58,20 +58,18 @@ There are 3 points of interest in this class file to be examined.
    
    The `simpleRestApi` configuration will:
    
-   * creates the endpoint; *protocol://hostname:port/restmagic/welcome*
+   * create the endpoint; *protocol://hostname:port/restmagic/welcome*
    * accept `GET` requests
    * respond with a MIME type of `text/html`
    * respond with a value of `<h1>Hello World</h1>`
    
-   See the [full catalogue of http service configuration](Http-Service-Config-Catalogue) declarations.
-   
 3. Implement the `getApiConfig` method
 
-   The RegistrableMock trait requires the implementation of `getApiConfig`. This method returns a List containing all of the api configurations defined in this class to be transformed into web services.  
+   The `RegistrableMock` trait requires the implementation of `getApiConfig`. This method returns a List containing all of the api configurations defined in this class to be transformed into web services.  
    
    **Don't forget** to add your service configuration objects to the List otherwise they will not be created!
    
-The [[Http Service Config Catalogue]] contains the suite of configuration types that will help you mock the API that you require.
+The [[Http Service Config Catalogue]] contains the suite of configuration types that will help you to mock the API that you require.
 
 ---
 Next step: [[Configuration]]
