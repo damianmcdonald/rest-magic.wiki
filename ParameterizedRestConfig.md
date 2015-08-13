@@ -5,9 +5,12 @@
 <a name="overview" />
 ## Overview
 
-`ParameterizedRestConfig` is used to create an endpoint that supports a single parameter and responds with one of the IANA MIME media types as defined in [MediaTypes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.MediaTypes$).
+ParameterizedRestConfig:
 
-`ParameterizedRestConfig` supports the http verbs: `GET`, `POST`, `PUT`, `DELETE`.
+* creates an endpoint that supports a single parameter.
+* supports the http verbs: `GET`, `POST`, `PUT`, `DELETE`.
+* responds with one of the IANA MIME media types as defined in [MediaTypes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.MediaTypes$).
+* responds with literal content or the content of a file stub.
 
 The demo project [action-figure-magic](https://github.com/damianmcdonald/action-figure-magic) makes use of `ParameterizedRestConfig` mocks, an example of which can be seen [at this endpoint](TODO_HEROKU_APP_LINK). 
 
@@ -86,7 +89,7 @@ httpMethod = GET
 
 Spray provides a powerful [Path Matching DSL](http://spray.io/documentation/1.2.2/spray-routing/path-directives/pathmatcher-dsl/). RestMagic uses this DSL to define the endpoints that will service requests.
 
-In the case of `ParameterizedRestConfig`, the `apiPath` is composed of *String* elements separated by the special */* character and ending with either `MATCH_PARAM` or `MATCH_ANY`.
+The `apiPath` is composed of *String* elements separated by the special */* character and ending with either `MATCH_PARAM` or `MATCH_ANY`.
 
 #### MATCH_PARAM
 
@@ -95,11 +98,11 @@ In the case of `ParameterizedRestConfig`, the `apiPath` is composed of *String* 
 Consider the following: 
 
 ```
-apiPath     = "restmagic" / "welcome" / MATCH_PARAM
-url request = http://localhost/restmagic/welcome/english
+apiPath     = "restmagic" / "example" / MATCH_PARAM
+url request = http://localhost/restmagic/example/english
 ```
 
-The `ParameterizedRestConfig` mock will capture the value *english* from this Url request, as the `MATCH_PARAM` directive declares that the value after the final */* should be captured.
+The mock will capture the value *english* from this Url request, as the `MATCH_PARAM` directive declares that the value after the final */* should be captured.
 
 The value *english* will then be used as the Map entry key and the value that corresponds to this Map key (as defined in `responseData`) will be returned to the client.
 
@@ -110,19 +113,19 @@ The value *english* will then be used as the Map entry key and the value that co
 Consider the following: 
 
 ```
-apiPath     = "restmagic" / "welcome" / MATCH_ANY
-url request = http://localhost/restmagic/welcome/some/really/long/url
+apiPath     = "restmagic" / "example" / MATCH_ANY
+url request = http://localhost/restmagic/example/some/really/long/url
 ```
 
 This Url request will be matched as the `MATCH_ANY` directive declares that *any* paths that appear after the final */* will be matched.
 
 Please note that it is not required to use a leading */* character.
 
-The test classes contained in [src/test/scala/com/github/damianmcdonald/restmagic/testapi](https://github.com/damianmcdonald/rest-magic/tree/master/src/test/scala/com/github/damianmcdonald/restmagic/testapi) contain many examples defining endpoints using [spray.routing.PathMatcher[String]](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.routing.PathMatcher).
+The test classes in [testapi](https://github.com/damianmcdonald/rest-magic/tree/master/src/test/scala/com/github/damianmcdonald/restmagic/testapi) contain examples defining endpoints using [spray.routing.PathMatcher[String]](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.routing.PathMatcher).
 
 Example:
 ```scala
-apiPath = "restmagic" / "welcome" / MATCH_PARAM
+apiPath = "restmagic" / "example" / MATCH_PARAM
 ```
 
 ### produces
@@ -140,7 +143,7 @@ produces = `application/json`
 
 ### dataMode
 
-`dataMode` is a required parameter of type [com.github.damianmcdonald.restmagic.configurators.DataModeType](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/configurators/MockApiConfig.scala).
+`dataMode` is a required parameter of type [DataModeType](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/configurators/MockApiConfig.scala).
 
 Supported `DataModeType`:
 
@@ -150,7 +153,7 @@ Supported `DataModeType`:
 
 * `FileStub`
 
-  This mode will result in the mock interpreting the data defined by the `responseData` parameter as a file system path to a data stub. The content of the file will be loaded and optionally validated if the `validate` parameter is set to `true`. The mock will return the content of the file as the response to the client.
+  This mode will result in the mock interpreting the data defined by the `responseData` parameter as a file system path. The content of the file will be loaded and optionally validated if the `validate` parameter is set to `true`. The mock will return the content of the file as the response to the client. See [[Configuration]] to learn how RestMagic handles file resource locations.
 
 Example:
 ```scala
@@ -163,7 +166,7 @@ dataMode = Inline()
 
 The Map structure is of format `(key -> value)` where key is the parameter captured from the url (see `apiPath`) and data is the value that corresponds to the key.
 
-The value can either be literal content to be returned to the client or a file system path to a data stub.
+The value can either be literal content to be returned to the client or a file system path.
 
 The `dataMode` parameter is used to define whether `responseData` is interpreted literally or as a file system path.
 
@@ -180,7 +183,7 @@ responseData = Map(
 
 ### serveMode
 
-`serveMode` is a required parameter of type [com.github.damianmcdonald.restmagic.configurators.ServeModeType](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/configurators/MockApiConfig.scala).
+`serveMode` is a required parameter of type [ServeModeType](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/configurators/MockApiConfig.scala).
 
 Supported `ServeModeType`:
 
@@ -194,7 +197,7 @@ Supported `ServeModeType`:
 
 * `ByParam`
 
-  This mode will result in the mock returning the `responseData` Map value where the captured parameter value equals the `responseData` Map Key.
+  This mode will result in the mock returning the `responseData` Map value where the captured parameter value corresponds to the `responseData` Map key.
 
 Example:
 ```scala
@@ -224,7 +227,7 @@ The registry can be accessed at:
 
 [http://localhost:8085/restmagic/registry/registry.html](http://localhost:8085/restmagic/registry/registry.html)
 
-The `displayName` defines the name that will be shown in the RestMagic registry for this mock.
+The `displayName` defines the name that will be shown in the RestMagic registry.
 
 Example:
 ```scala
@@ -241,15 +244,11 @@ The registry can be accessed at:
 
 [http://localhost:8085/restmagic/registry/registry.html](http://localhost:8085/restmagic/registry/registry.html)
 
-The `displayUrl` defines the firendly url that will be shown in the RestMagic registry for this mock.
+The `displayUrl` defines the friendly url that will be shown in the RestMagic registry.
 
 Example:
 ```scala
-// for a MATCH_PARAM apiPath
-displayUrl = "/restmagic/welcome/{{parameter}}"
-
-// for a MATCH_ANY apiPath
-displayUrl = "/restmagic/welcome/**"
+displayUrl = "/restmagic/example/path"
 ```
 
 
