@@ -5,7 +5,7 @@
 <a name="overview" />
 ## Overview
 
-`AuthenticateConfig` creates an endpoint that is intended to be used for testing Basic Http Authentication.
+AuthenticateConfig:
 
 * creates an authentication page that validates Basic Http Authentication credentials.
 * creates an authorization page that validates authorization to an endpoint.
@@ -88,15 +88,15 @@ httpMethod = GET
 
 Spray provides a powerful [Path Matching DSL](http://spray.io/documentation/1.2.2/spray-routing/path-directives/pathmatcher-dsl/). RestMagic uses this DSL to define the endpoints that will service requests.
 
-In the case of `AuthenticateConfig`, the `securePathPrefix` is composed of *String* elements separated by the special */* character.
+The `apiPath` is composed of *String* elements separated by the special */* character.
 
 Please note that it is not required to use a leading */* character.
 
-The test classes contained in [src/test/scala/com/github/damianmcdonald/restmagic/testapi](https://github.com/damianmcdonald/rest-magic/tree/master/src/test/scala/com/github/damianmcdonald/restmagic/testapi) containing many examples defining endpoints using [spray.routing.PathMatcher0].
+The test classes in [testapi](https://github.com/damianmcdonald/rest-magic/tree/master/src/test/scala/com/github/damianmcdonald/restmagic/testapi) contain examples defining endpoints using [spray.routing.PathMatcher0](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.routing.PathMatcher).
 
 Example:
 ```scala
-securePathPrefix = "restmagic" / "logon"
+apiPath = "restmagic" / "example" / "path"
 ```
 
 ### authenticatePath
@@ -107,7 +107,7 @@ See `securePathPrefix`.
 
 The supplied credentials will be validated against the `credentials` Map.
 
-An authentication failure will result in a Http error code: 401.
+An authentication failure will result in a Http error code: `401`.
 
 The path is appended to the path already defined by `securePathPrefix`.
 
@@ -126,7 +126,7 @@ See `securePathPrefix`.
 
 The supplied credentials will be validated against the `authorizedUsers` List to determine if the user is authorized to access the resource.
 
-An authentication failure will result in a Http error code: 403.
+An authentication failure will result in a Http error code: `403`.
 
 The path is appended to the path already defined by `securePathPrefix`.
 
@@ -184,7 +184,7 @@ produces = `application/json`
 
 It represents the literal response that will be returned following successful authentication.
 
-An authentication failure will result in a Http error code: 401.
+An authentication failure will result in a Http error code: `401`.
 
 Example:
 ```scala
@@ -197,7 +197,7 @@ authenticateResponseData = """{ "status": "authenticated" }"""
 
 It represents the literal response that will be returned following successful authorization.
 
-An authorization failure will result in a Http error code: 403.
+An authorization failure will result in a Http error code: `403`.
 
 Example:
 ```scala
@@ -214,7 +214,7 @@ The registry can be accessed at:
 
 [http://localhost:8085/restmagic/registry/registry.html](http://localhost:8085/restmagic/registry/registry.html)
 
-The `displayName` defines the name that will be shown in the RestMagic registry for this mock.
+The `displayName` defines the name that will be shown in the RestMagic registry.
 
 Example:
 ```scala
@@ -231,11 +231,11 @@ The registry can be accessed at:
 
 [http://localhost:8085/restmagic/registry/registry.html](http://localhost:8085/restmagic/registry/registry.html)
 
-The `displayUrl` defines the firendly url that will be shown in the RestMagic registry for this mock.
+The `displayUrl` defines the friendly url that will be shown in the RestMagic registry.
 
 Example:
 ```scala
-displayUrl = "/restmagic/logon"
+displayUrl = "/restmagic/example/path"
 ```
 
 
