@@ -5,9 +5,12 @@
 <a name="overview" />
 ## Overview
 
-`FileUploadConfig` creates an endpoint that accepts `multipart/form-data` containing a binary file and responds with one of the IANA MIME media types as defined in [MediaTypes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.MediaTypes$).
+FileUploadConfig:
 
-`FileUploadConfig` supports the http verbs: `GET`, `POST`, `PUT`, `DELETE`.
+* creates an endpoint that accepts `multipart/form-data` containing a binary file
+* supports the http verbs: `GET`, `POST`, `PUT`, `DELETE`.
+* responds with one of the IANA MIME media types as defined in [MediaTypes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.MediaTypes$).
+* responds with literal content.
 
 <a name="declaration" />
 ## Declaring a FileUploadConfig
@@ -79,15 +82,15 @@ httpMethod = GET
 
 Spray provides a powerful [Path Matching DSL](http://spray.io/documentation/1.2.2/spray-routing/path-directives/pathmatcher-dsl/). RestMagic uses this DSL to define the endpoints that will service requests.
 
-In the case of `FileUploadConfig`, the `apiPath` is composed of *String* elements separated by the special */* character.
+The `apiPath` is composed of *String* elements separated by the special */* character.
 
 Please note that it is not required to use a leading */* character.
 
-The test classes contained in [src/test/scala/com/github/damianmcdonald/restmagic/testapi](https://github.com/damianmcdonald/rest-magic/tree/master/src/test/scala/com/github/damianmcdonald/restmagic/testapi) containing many examples defining endpoints using [spray.routing.PathMatcher0].
+The test classes in [testapi](https://github.com/damianmcdonald/rest-magic/tree/master/src/test/scala/com/github/damianmcdonald/restmagic/testapi) contain examples defining endpoints using [spray.routing.PathMatcher0](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.routing.PathMatcher).
 
 Example:
 ```scala
-apiPath = "restmagic" / "fileupload"
+apiPath = "restmagic" / "example" / "path"
 ```
 
 ### produces
@@ -105,9 +108,9 @@ produces = `application/json`
 
 ### dataMode
 
-`dataMode` is a required parameter of type [com.github.damianmcdonald.restmagic.configurators.DataModeType](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/configurators/MockApiConfig.scala).
+`dataMode` is a required parameter of type [DataModeType](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/configurators/MockApiConfig.scala).
 
-Supported `DataModeType`'s:
+Supported `DataModeType`:
 
 * `Inline`
 
@@ -115,7 +118,7 @@ Supported `DataModeType`'s:
 
 * `FileStub`
 
-  This mode will result in the mock interpreting the data defined by the `responseData` parameter as a file system path to a data stub. The content of the file will be loaded and optionally validated if the `validate` parameter is set to `true`. The mock will return the content of the file as the response to the client.
+  This mode will result in the mock interpreting the data defined by the `responseData` parameter as a file system path. The content of the file will be loaded and optionally validated if the `validate` parameter is set to `true`. The mock will return the content of the file as the response to the client. See [[Configuration]] to learn how RestMagic handles file resource locations.
 
 Example:
 ```scala
@@ -142,7 +145,7 @@ The `dataMode` parameter is used to define whether `responseData` is interpreted
 
 Example:
 ```scala
-responseData = """{ "status": "success" }"""
+responseData = """<h1>Hello World</h1>"""
 ```
 
 ### validate
@@ -168,11 +171,11 @@ The registry can be accessed at:
 
 [http://localhost:8085/restmagic/registry/registry.html](http://localhost:8085/restmagic/registry/registry.html)
 
-The `displayName` defines the name that will be shown in the RestMagic registry for this mock.
+The `displayName` defines the name that will be shown in the RestMagic registry.
 
 Example:
 ```scala
-displayName = "File Upload example"
+displayName = "My Rest Api"
 ```
 
 ### displayUrl
@@ -185,11 +188,11 @@ The registry can be accessed at:
 
 [http://localhost:8085/restmagic/registry/registry.html](http://localhost:8085/restmagic/registry/registry.html)
 
-The `displayUrl` defines the firendly url that will be shown in the RestMagic registry for this mock.
+The `displayUrl` defines the friendly url that will be shown in the RestMagic registry.
 
 Example:
 ```scala
-displayUrl = "/restmagic/fileupload"
+displayUrl = "/restmagic/example/path"
 ```
 
 
