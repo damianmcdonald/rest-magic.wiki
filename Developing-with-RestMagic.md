@@ -16,17 +16,17 @@ It supports the following features:
 
 ### Starting RestMagic
 
-1. Browse to the root of your RestMagic project
+1) Browse to the root of your RestMagic project
 ```` 
 $ cd my-rest-magic-project
 ```
 
-1. Launch SBT:
+2) Launch SBT:
 ```` 
 $ sbt
 ```
 
-1. Start RestMagic
+3) Start RestMagic
 ```` 
 > re-start
 ```
