@@ -21,15 +21,13 @@ FileUploadConfig:
 import com.github.damianmcdonald.restmagic.configurators._
 import com.github.damianmcdonald.restmagic.configurators.DataMode._
 import com.github.damianmcdonald.restmagic.configurators.ServeMode._
-import com.github.damianmcdonald.restmagic.configurators.SimpleRestConfig
+import com.github.damianmcdonald.restmagic.configurators.FileUploadConfig
 import com.github.damianmcdonald.restmagic.system.RegistrableMock
 import spray.http.MediaTypes._
-import spray.http.StatusCodes
 import spray.routing.Directives._
-import spray.http.StatusCodes._
 import spray.http.HttpMethods._
 
-class FileUploadTestApi extends RegistrableMock {
+class MyMockApi extends RegistrableMock {
 
   private val fileUploadApi = FileUploadConfig(
     httpMethod = POST,
