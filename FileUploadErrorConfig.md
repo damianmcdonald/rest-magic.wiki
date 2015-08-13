@@ -5,9 +5,11 @@
 <a name="overview" />
 ## Overview
 
-`FileUploadErrorConfig` creates an endpoint that accepts `multipart/form-data` containing a binary file and responds with one of the Http Status Codes as defined in [StatusCodes](http://spray.io/documentation/1.1-SNAPSHOT/api/index.html#spray.http.StatusCodes$).
+FileUploadErrorConfig: 
 
-`FileUploadErrorConfig` supports the http verbs: `GET`, `POST`, `PUT`, `DELETE`.
+* creates an endpoint that accepts `multipart/form-data` containing a binary file.
+* supports the http verbs: `GET`, `POST`, `PUT`, `DELETE`.
+* responds with one of the Http Status Codes as defined in [StatusCodes](http://spray.io/documentation/1.1-SNAPSHOT/api/index.html#spray.http.StatusCodes$).
 
 <a name="declaration" />
 ## Declaring a FileUploadErrorConfig
@@ -16,17 +18,13 @@
 
 ```scala
 import com.github.damianmcdonald.restmagic.configurators._
-import com.github.damianmcdonald.restmagic.configurators.DataMode._
-import com.github.damianmcdonald.restmagic.configurators.ServeMode._
-import com.github.damianmcdonald.restmagic.configurators.SimpleRestConfig
+import com.github.damianmcdonald.restmagic.configurators.utils.ConfiguratorUtils
 import com.github.damianmcdonald.restmagic.system.RegistrableMock
-import spray.http.MediaTypes._
-import spray.http.StatusCodes
-import spray.routing.Directives._
-import spray.http.StatusCodes._
 import spray.http.HttpMethods._
+import spray.http.StatusCodes._
+import spray.routing.Directives._
 
-class MyMockApi extends RegistrableMock {
+class MyMockApi extends RegistrableMock with ConfiguratorUtils {
 
   private val fileUploadErrorApi = FileUploadErrorConfig(
     httpMethod = POST,
@@ -80,11 +78,11 @@ The `apiPath` is composed of *String* elements separated by the special */* char
 
 Please note that it is not required to use a leading */* character.
 
-The test classes contained in [src/test/scala/com/github/damianmcdonald/restmagic/testapi](https://github.com/damianmcdonald/rest-magic/tree/master/src/test/scala/com/github/damianmcdonald/restmagic/testapi) containing many examples defining endpoints using [spray.routing.PathMatcher0].
+The test classes in [testapi](https://github.com/damianmcdonald/rest-magic/tree/master/src/test/scala/com/github/damianmcdonald/restmagic/testapi) contain examples defining endpoints using [spray.routing.PathMatcher0](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.routing.PathMatcher).
 
 Example:
 ```scala
-apiPath = "restmagic" / "simplerest" / "error"
+apiPath = "restmagic" / "example" / "path"
 ```
 
 ### errorCode
@@ -119,7 +117,7 @@ The registry can be accessed at:
 
 [http://localhost:8085/restmagic/registry/registry.html](http://localhost:8085/restmagic/registry/registry.html)
 
-The `displayName` defines the name that will be shown in the RestMagic registry for this mock.
+The `displayName` defines the name that will be shown in the RestMagic registry.
 
 Example:
 ```scala
@@ -136,11 +134,11 @@ The registry can be accessed at:
 
 [http://localhost:8085/restmagic/registry/registry.html](http://localhost:8085/restmagic/registry/registry.html)
 
-The `displayUrl` defines the firendly url that will be shown in the RestMagic registry for this mock.
+The `displayUrl` defines the friendly url that will be shown in the RestMagic registry.
 
 Example:
 ```scala
-displayUrl = "/restmagic/simplerest/error"
+displayUrl = "/restmagic/example/path"
 ```
 
 
