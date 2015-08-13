@@ -77,7 +77,7 @@ The value *0.0.0.0* can be used to specify that RestMagic should bind to all int
 
 ### port
 
-The `port` number that the RestMagic server will listen for requests.
+The `port` number on which the RestMagic server will listen for requests.
 
 ### static.path.name
 
@@ -105,7 +105,7 @@ By default, the file to be served is `index.html`.
 
 ### stubs.root
 
-`stubs.root` defines the path to the directory containing your data file stubs.
+`stubs.root` defines the path to the directory containing your data stubs.
 
 In cases where this property is undefined, or the defined path does not exist, stubs will be served from the *convention* location of [src/main/resources/stubs](https://github.com/damianmcdonald/rest-magic/tree/master/src/main/resources/stubs).
 
