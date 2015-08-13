@@ -129,6 +129,7 @@ On startup, RestMagic searches the default package `com.github.damianmcdonald.re
 
 The RestMagic demo project, [action-figure-magic](https://github.com/damianmcdonald/action-figure-magic), defines its mocked apis in a [different package](https://github.com/damianmcdonald/action-figure-magic/blob/master/src/main/resources/application.conf), using the `mockapi.package` property to define an additional package root to be searched.
 
+---
 Next step: [[Front End Development With RestMagic]]
 
 
