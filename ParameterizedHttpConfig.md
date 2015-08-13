@@ -5,9 +5,12 @@
 <a name="overview" />
 ## Overview
 
-`ParameterizedHttpConfig` is used to create an endpoint that supports a single parameter (either as a query string parameter or as part of form data) and responds with one of the IANA MIME media types as defined in [MediaTypes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.MediaTypes$).
+ParameterizedHttpConfig:
 
-`ParameterizedHttpConfig` supports the http verbs: `GET`, `POST`, `PUT`, `DELETE`. 
+* creates an endpoint that supports a single parameter either as a query string parameter or as part of form data).
+* supports the http verbs: `GET`, `POST`, `PUT`, `DELETE`.
+* responds with one of the IANA MIME media types as defined in [MediaTypes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.MediaTypes$).
+* responds with literal content or the content of a file stub.
 
 <a name="declaration" />
 ## Declaring a ParameterizedHttpConfig
@@ -64,7 +67,7 @@ This example will create a RESTful web service that:
   [http://localhost:8085/restmagic/welcome?characterId={{characterId}}](http://localhost:8085/restmagic/welcome?characterId={{characterId}})
 * accepts http verb `GET` requests
 * produces a response of the MIME type `application/json`
-* responds with the content contained in the `responseData` Map where the supplied *characterId* value equals the Map entry key.
+* responds with the content contained in the `responseData` Map where the supplied *characterId* value equals a Map key.
 
 <a name="parameters" />
 ## API Parameters
