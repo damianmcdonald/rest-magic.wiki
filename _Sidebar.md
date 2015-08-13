@@ -3,9 +3,9 @@
 * [Configuration](https://github.com/damianmcdonald/rest-magic/wiki/Configuration)
 * [Front End Development With RestMagic](https://github.com/damianmcdonald/rest-magic/wiki/Front-End-Development-with-RestMagic)
 * [Http Service Configuration Catalogue](https://github.com/damianmcdonald/rest-magic/wiki/Http-Service-Config-Catalogue)
-* Core Configurations
-** [SimpleRestConfig](https://github.com/damianmcdonald/rest-magic/wiki/SimpleRestConfig)
-** [ParameterizedRestConfig](https://github.com/damianmcdonald/rest-magic/wiki/ParameterizedRestConfig)
-** [ParameterizedHttpConfig](https://github.com/damianmcdonald/rest-magic/wiki/ParameterizedHttpConfig)
-** [FileUploadConfig](https://github.com/damianmcdonald/rest-magic/wiki/FileUploadConfig)
-** [FileDownloadConfig](https://github.com/damianmcdonald/rest-magic/wiki/FileDownloadConfig)
+Core Configurations
+* [SimpleRestConfig](https://github.com/damianmcdonald/rest-magic/wiki/SimpleRestConfig)
+* [ParameterizedRestConfig](https://github.com/damianmcdonald/rest-magic/wiki/ParameterizedRestConfig)
+* [ParameterizedHttpConfig](https://github.com/damianmcdonald/rest-magic/wiki/ParameterizedHttpConfig)
+* [FileUploadConfig](https://github.com/damianmcdonald/rest-magic/wiki/FileUploadConfig)
+* [FileDownloadConfig](https://github.com/damianmcdonald/rest-magic/wiki/FileDownloadConfig)
