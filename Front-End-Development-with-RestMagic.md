@@ -80,5 +80,7 @@ Please see the [[Configuration]] page for details on the conventions used by Res
 
 The [action-figure-magic](https://github.com/damianmcdonald/action-figure-magic) demo project uses the *RestMagic as API provider and content server* approach and demonstrates how content should be structured and layed out when using this approach.
 
+---
+Next step: [[Htp Service Configuraton Catalogue]]
 
 
