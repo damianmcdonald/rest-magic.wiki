@@ -5,8 +5,6 @@
 <a name="overview" />
 ## Overview
 
-`SimpleRestConfig` creates an endpoint that does not support parameters and responds with one of the IANA MIME media types as defined in [MediaTypes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.MediaTypes$).
-
 `SimpleRestConfig`:
 
 * creates a simple endpoint that does not support parameters.
