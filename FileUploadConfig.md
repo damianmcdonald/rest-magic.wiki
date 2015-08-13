@@ -30,7 +30,7 @@ class MyMockApi extends RegistrableMock with ConfiguratorUtils {
 
   private val fileUploadApi = FileUploadConfig(
     httpMethod = POST,
-    apiPath = "restmagic / "fileupload",
+    apiPath = "restmagic" / "fileupload",
     produces = `application/json`,
     dataMode = Inline(),
     responseData = """{ "status": "success" }""",
