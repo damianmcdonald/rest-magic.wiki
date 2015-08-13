@@ -57,7 +57,7 @@ To put this into a real world context, take a look at [action-figure-magic](http
 
 6. Start hacking on `src/main/scala/com/github/damianmcdonald/restmagic/MyMockApi.scala`
 
-Next steps: [[Creating Your First Mock]] and [[Available Mocks]].
+Next steps: [[Creating Your First Mock]].
 
 
 
