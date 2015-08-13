@@ -134,7 +134,7 @@ private val parameterizedHttpApi = ParameterizedHttpConfig(
 
 **Description**:
 
-Creates an endpoint that supports a multipartform binary data upload and responds with one of the IANA MIME media types as defined in [MediaTypes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.MediaTypes$).
+Creates an endpoint that supports a `MultiPartFormData` binary upload and responds with one of the IANA MIME media types as defined in [MediaTypes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.MediaTypes$).
 
 **Config Object**:	
 
