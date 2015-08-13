@@ -1,4 +1,5 @@
 * [Home](https://github.com/damianmcdonald/rest-magic/wiki)
+* [Getting Started](https://github.com/damianmcdonald/rest-magic/wiki)
 * [Creating Your First Mock](https://github.com/damianmcdonald/rest-magic/wiki/Creating-Your-First-Mock)
 * [Configuration](https://github.com/damianmcdonald/rest-magic/wiki/Configuration)
 * [Front End Development With RestMagic](https://github.com/damianmcdonald/rest-magic/wiki/Front-End-Development-with-RestMagic)
