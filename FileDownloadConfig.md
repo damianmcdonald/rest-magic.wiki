@@ -5,9 +5,11 @@
 <a name="overview" />
 ## Overview
 
-`FileDownloadConfig` creates an endpoint that does not support parameters and responds with one of the binary `application` IANA MIME media types as defined in [MediaTypes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.MediaTypes$).
+FileDownloadConfig:
 
-`FileDownloadConfig` supports the http verbs: `GET`, `POST`, `PUT`, `DELETE`.
+* creates a simple endpoint that does not support parameters.
+* supports the http verbs: `GET`, `POST`, `PUT`, `DELETE`.
+* responds with one of the binary `application` IANA MIME media types as defined in [MediaTypes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.MediaTypes$).
 
 <a name="declaration" />
 ## Declaring a FileDownloadConfig
@@ -15,15 +17,14 @@
 [com.github.damianmcdonald.restmagic.configurators.FileDownloadConfig](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/configurators/FileDownloadConfig.scala)
 
 ```scala
-import com.github.damianmcdonald.restmagic.configurators.BinaryMode._
 import com.github.damianmcdonald.restmagic.configurators._
+import com.github.damianmcdonald.restmagic.configurators.utils.ConfiguratorUtils
 import com.github.damianmcdonald.restmagic.system.RegistrableMock
-import com.sun.xml.internal.ws.api.message.AttachmentEx
 import spray.http.HttpMethods._
 import spray.http.MediaTypes._
 import spray.routing.Directives._
 
-class FileDownloadTestApi extends RegistrableMock {
+class MyMockApi extends RegistrableMock with ConfiguratorUtils {
 
   private val fileDownloadApi = FileDownloadConfig(
     httpMethod = GET,
@@ -73,15 +74,15 @@ httpMethod = GET
 
 Spray provides a powerful [Path Matching DSL](http://spray.io/documentation/1.2.2/spray-routing/path-directives/pathmatcher-dsl/). RestMagic uses this DSL to define the endpoints that will service requests.
 
-In the case of `FileDownloadConfig`, the `apiPath` is composed of *String* elements separated by the special */* character.
+The `apiPath` is composed of *String* elements separated by the special */* character.
 
 Please note that it is not required to use a leading */* character.
 
-The test classes contained in [src/test/scala/com/github/damianmcdonald/restmagic/testapi](https://github.com/damianmcdonald/rest-magic/tree/master/src/test/scala/com/github/damianmcdonald/restmagic/testapi) containing many examples defining endpoints using [spray.routing.PathMatcher0].
+The test classes in [testapi](https://github.com/damianmcdonald/rest-magic/tree/master/src/test/scala/com/github/damianmcdonald/restmagic/testapi) contain examples defining endpoints using [spray.routing.PathMatcher0](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.routing.PathMatcher).
 
 Example:
 ```scala
-apiPath = "restmagic" / "filedownload"
+apiPath = "restmagic" / "example" / "path"
 ```
 
 ### produces
@@ -94,7 +95,7 @@ The data that your mock service responds with, as defined by parameter `response
 
 Example:
 ```scala
-produces = `application/pdf`
+produces = `application/json`
 ```
 
 ### filePath
@@ -103,7 +104,7 @@ produces = `application/pdf`
 
 It refers to the file system path to the binary file that will be returned by this mock.
 
-See [[Conventions and Configuration]] in order to understand the locations that will be searched for the binary file.
+See [[Configuration]] to learn how RestMagic handles file resource locations.
 
 Example:
 ```scala
@@ -112,19 +113,19 @@ filePath = "/sample.pdf"
 
 ### binaryMode
 
-`binaryMode` is a required parameter of type [com.github.damianmcdonald.restmagic.configurators.BinaryModeType](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/configurators/MockApiConfig.scala).
+`binaryMode` is a required parameter of type [BinaryModeType](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/scala/com/github/damianmcdonald/restmagic/configurators/MockApiConfig.scala).
 
 Supported `BinaryModeType`:
 
 * `Attachment`
 
-  This mode will result in the Content-Disposition response header being set to *Attachment*.
+  This mode will result in the `Content-Disposition` response header being set to *Attachment*.
  
-  In general, when using the `Attachment`mode the browser will prompt the user to save the file.
+  In general, when using the `Attachment` mode the browser will prompt the user to save the file.
 
 * `Inline`
 
-  This mode will result in the Content-Disposition response header being set to *Inline*.
+  This mode will result in the `Content-Disposition` response header being set to *Inline*.
  
   In general, when using the `Inline` mode the browser will attempt to open the file within the browser.
 
@@ -143,11 +144,11 @@ The registry can be accessed at:
 
 [http://localhost:8085/restmagic/registry/registry.html](http://localhost:8085/restmagic/registry/registry.html)
 
-The `displayName` defines the name that will be shown in the RestMagic registry for this mock.
+The `displayName` defines the name that will be shown in the RestMagic registry.
 
 Example:
 ```scala
-displayName = "File Download Api"
+displayName = "My Rest Api"
 ```
 
 ### displayUrl
@@ -160,11 +161,11 @@ The registry can be accessed at:
 
 [http://localhost:8085/restmagic/registry/registry.html](http://localhost:8085/restmagic/registry/registry.html)
 
-The `displayUrl` defines the firendly url that will be shown in the RestMagic registry for this mock.
+The `displayUrl` defines the friendly url that will be shown in the RestMagic registry.
 
 Example:
 ```scala
-displayUrl = "/restmagic/filedownload"
+displayUrl = "/restmagic/example/path"
 ```
 
 
