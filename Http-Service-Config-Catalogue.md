@@ -25,7 +25,7 @@ Error Configurations
 
 **Description**:
 
-Creates a simple endpoint that does not support parameters and responds with one of the IANA MIME media types as defined in [MediaTypes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.MediaTypes$).
+Creates an endpoint that does not support parameters and responds with one of the IANA MIME media types as defined in [MediaTypes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.MediaTypes$).
 
 **Config Object**:
 	
@@ -56,7 +56,7 @@ private val simpleRestApi = SimpleRestConfig(
 
 **Description**:
 
-Creates an endpoint that supports a parameter and responds with one of the IANA MIME media types as defined in [MediaTypes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.MediaTypes$).
+Creates an endpoint that supports a single parameter and responds with one of the IANA MIME media types as defined in [MediaTypes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.MediaTypes$).
 
 **Config Object**:	
 
@@ -251,7 +251,7 @@ private val authenticateApi = AuthenticateConfig(
 
 **Description**:
 
-Creates a simple endpoint that does not support parameters and responds with Http error codes as defined in [StatusCodes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.StatusCodes$).
+Creates an endpoint that does not support parameters and responds with Http error codes as defined in [StatusCodes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.StatusCodes$).
 
 **Config Object**:	
 
@@ -280,7 +280,7 @@ private val simpleRestErrorApi = SimpleRestErrorConfig(
 
 **Description**:
 
-Creates an endpoint that supports a parameter and responds with Http error codes as defined in [StatusCodes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.StatusCodes$).
+Creates an endpoint that supports a single parameter and responds with Http error codes as defined in [StatusCodes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.StatusCodes$).
 
 **Config Object**:	
 
@@ -352,7 +352,7 @@ private val parameterizedHttpErrorApi = ParameterizedHttpErrorConfig(
 
 **Description**:
 
-Creates an endpoint that supports a multipartform binary data upload and responds with Http error codes as defined in [StatusCodes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.StatusCodes$).
+Creates an endpoint that supports a `MultiPartFormData` binary upload and responds with Http error codes as defined in [StatusCodes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.StatusCodes$).
 
 **Config Object**:	
 
