@@ -38,4 +38,17 @@ From the sbt console, stop RestMagic
 > re-stop
 ```
 
+### Hot deploy
+
+The [sbt-revolver](https://github.com/spray/sbt-revolver) plugin supports hot deployments.
+
+This means that when some of your source code changes, RestMagic will be automatically restarted so that you can see your latest changes in action.
+
+From the sbt console, put RestMagic into hot deploy mode
+```` 
+> ~re-stop
+```
+
+
+
 
