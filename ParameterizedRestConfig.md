@@ -199,6 +199,10 @@ Supported `ServeModeType`:
 
   This mode will result in the mock returning the `responseData` Map value where the captured parameter value corresponds to the `responseData` Map key.
 
+* `CustomStrategy(strategy: (String, Map[String, String]) => String)`
+
+  This mode wil result in the mock applying the `strategy` function to the captured parameter value and `responseData` Map. This mode can be used when custom behaviour is required.
+
 Example:
 ```scala
 dataMode = ByParam()
