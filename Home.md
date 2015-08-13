@@ -33,7 +33,7 @@ This declaration results in a RESTful web service that:
 
 Modern web development typically uses frameworks and techniques that result in loose coupling between front-end and back-end services. 
 
-This means that a data transfer format and structure is agreed upon (generally JSON) by the front and back ends. From the perspective of a front-end developer, a fully implemented back-end is not required for development purposes. All that is needed is a server that implements the expected endpoints and data structures.
+From the perspective of a front-end developer, a fully implemented back-end is not required for development purposes. All that is needed is a server that implements the expected endpoints and data structures.
 
 This is where RestMagic enters the picture. The intention is that back-end services can be effectively and quickly mocked, allowing a front-end developer to concentrate on development tasks with the confidence of knowing that their code will continue to work when the RestMagic backend is replaced with a full back-end implementation.
 
