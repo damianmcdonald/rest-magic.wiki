@@ -15,10 +15,10 @@ import spray.http.HttpMethods._
 import spray.http.MediaTypes._
 import spray.routing.Directives._
 
-(1) -- Mix in traits RegistrableMock and ConfiguratorUtils
+// (1) -- Mix in traits RegistrableMock and ConfiguratorUtils
 class MyMockApi extends RegistrableMock with ConfiguratorUtils {
 
-  (2) -- Create the web service config declaration
+  // (2) -- Create the web service config declaration
   private val simpleRestApi = SimpleRestConfig(
     httpMethod = GET,
     apiPath = "restmagic" / "welcome",
@@ -30,7 +30,7 @@ class MyMockApi extends RegistrableMock with ConfiguratorUtils {
     displayUrl = "/restmagic/welcome"
   )
   
-  (3) -- Implement the getApiConfig method
+  // (3) -- Implement the getApiConfig method
   override def getApiConfig = {
     List(
       simpleRestApi
