@@ -48,9 +48,9 @@ There are 3 points of interest in this class file to be examined.
     * `com.github.damianmcdonald.restmagic.system.RegistrableMock`
     * `com.github.damianmcdonald.restmagic.configurators.utils.ConfiguratorUtils`
 
-   rest-magic will search the package `com.github.damianmcdonald.restmagic` for any classes mixing in the `RegistrableMock` trait and will create web services for the definitions contained within those classes.  
+   RestMagic will search the package `com.github.damianmcdonald.restmagic` for any classes mixing in the `RegistrableMock` trait and will create web services for the definitions contained within those classes.  
 
-   Optionally, if you have defined an alternate package via the `mockapi.package` property of `/src/main/resouces/application.conf`, then that package will also be searched for any classes mixing in the `RegistrableMock` trait and will create web services for the definitions contained within those classes.
+   Optionally, if you have defined an alternate package via the `mockapi.package` property of [src/main/resouces/application.conf](https://github.com/damianmcdonald/rest-magic/blob/master/src/main/resources/application.conf), then that package will also be searched for any classes mixing in the `RegistrableMock` trait and will create web services for the definitions contained within those classes.
    
 2. Create the web service config declarations
 
