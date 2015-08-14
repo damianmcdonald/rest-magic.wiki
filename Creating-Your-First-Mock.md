@@ -40,8 +40,6 @@ class MyMockApi extends RegistrableMock with ConfiguratorUtils {
 }
 ```
 
-There are 3 points of interest in this class file to be examined.
-
 1. Mix in traits `RegistrableMock` and `ConfiguratorUtils`
 
    To get started creating mocked web services, you need to create a class that mixes in the traits:
