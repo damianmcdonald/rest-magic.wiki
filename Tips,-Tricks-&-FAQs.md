@@ -36,7 +36,6 @@ import spray.http.MediaTypes._
 import spray.routing.Directives._
 
 // (1) -- creates a case class that can be used for pattern matching
-//        in our custom strategy function 
 case class CategoryParams(category: String, item: String, itemId: String)
 
 class MyMockApi extends RegistrableMock with ConfiguratorUtils {
