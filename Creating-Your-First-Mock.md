@@ -61,8 +61,6 @@ class MyMockApi extends RegistrableMock with ConfiguratorUtils {
    * respond with a MIME type of `text/html`
    * respond with a value of `<h1>Hello World</h1>`
 
-   RestMagic offers several [pre-configured configurations](Http-Service-Config-Catalogue) for your API needs.
-   
 3. Implement the `getApiConfig` method
 
    The `RegistrableMock` trait requires the implementation of `getApiConfig`. This method returns a List containing all of the api configurations defined in this class to be transformed into web services.  
