@@ -5,7 +5,7 @@
 
 Strictly speaking, `ParameterizedRestConfig` is intended to support a *single* parameter only.
 
-It is intended to be used with Url's of the format shown below:
+It is intended to be used with Urls of the format shown below:
 
 ```
 GET http:/localhost:8085/mymagicapp/products/a12345
