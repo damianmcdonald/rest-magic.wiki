@@ -33,6 +33,7 @@ restmagic {
   # the path to the directory containing your file stubs.
   # if this value is not defined, or the defined path does not exist,
   # stubs will be served from /src/main/resources/stubs.
+  # stubs must use UTF-8 encoding.
   stubs.root = ""
   
   # the path to the directory where binary file uploads are stored.
@@ -108,6 +109,8 @@ By default, the file to be served is `index.html`.
 `stubs.root` defines the path to the directory containing your data stubs.
 
 In cases where this property is undefined, or the defined path does not exist, stubs will be served from the *convention* location of [src/main/resources/stubs](https://github.com/damianmcdonald/rest-magic/tree/master/src/main/resources/stubs).
+
+**Note**: File tubs must be *UTF-8* encoded.
 
 ### upload.root
 
