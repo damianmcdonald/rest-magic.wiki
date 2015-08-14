@@ -110,7 +110,7 @@ By default, the file to be served is `index.html`.
 
 In cases where this property is undefined, or the defined path does not exist, stubs will be served from the *convention* location of [src/main/resources/stubs](https://github.com/damianmcdonald/rest-magic/tree/master/src/main/resources/stubs).
 
-**Note**: File tubs must be *UTF-8* encoded.
+**Note**: File stubs must be *UTF-8* encoded.
 
 ### upload.root
 
