@@ -12,7 +12,7 @@ SimpleRestConfig:
 * responds with one of the IANA MIME media types as defined in [MediaTypes](http://spray.io/documentation/1.1-SNAPSHOT/api/#spray.http.MediaTypes$).
 * responds with literal content or the content of a file stub.
 
-The demo project [action-figure-magic](https://github.com/damianmcdonald/action-figure-magic) makes use of `SimpleRestConfig` mocks, examples of which can be seen [in the RestMagic registry](https://action-figure-magic.herokuapp.com/restmagic/registry/registry.html). 
+The demo project [action-figure-magic](https://github.com/damianmcdonald/action-figure-magic) makes use of `SimpleRestConfig` mocks, examples of which can be seen in the [RestMagic registry](https://action-figure-magic.herokuapp.com/restmagic/registry/registry.html). 
 
 <a name="declaration" />
 ## Declaring a SimpleRestConfig
