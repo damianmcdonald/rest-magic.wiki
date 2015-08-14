@@ -60,6 +60,8 @@ class MyMockApi extends RegistrableMock with ConfiguratorUtils {
    * accept `GET` requests
    * respond with a MIME type of `text/html`
    * respond with a value of `<h1>Hello World</h1>`
+
+   RestMagic offers several, [pre-configured configurations](Http-Service-Config-Catalogue) for your API needs.
    
 3. Implement the `getApiConfig` method
 
