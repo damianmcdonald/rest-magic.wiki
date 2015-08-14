@@ -71,7 +71,7 @@ The individual property entries are detailed below.
 
 ### host
 
-The `host` property is the IP4, IP6 or hostname value that Restmagic should bind to.
+The `host` property is the IPv4, IPv6 or hostname value that Restmagic should bind to.
 
 The value *0.0.0.0* can be used to specify that RestMagic should bind to all interfaces.
 
