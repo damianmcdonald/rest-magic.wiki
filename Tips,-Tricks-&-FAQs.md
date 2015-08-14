@@ -21,5 +21,18 @@ It is possible that you may have the use case where you need to support a Url th
 http:/localhost:8085/mymagicapp/products/{{category}}/{{item}}/{{itemId}}
 ```
 
-In this use case you would need to capture the _category_, _item_ and _itemId parameters.
+In this use case you would need to capture the _category_, _item_ and _itemId_ parameters.
+
+RestMagic can be _fudged_ to support this. Let's use a concrete example and then examine the process.
+
+Our url format is: 
+
+[http:/localhost:8085/mymagicapp/products/{{category}}/{{item}}/{{itemId}}](http:/localhost:8085/mymagicapp/products/{{category}}/{{item}}/{{itemId}})
+
+Our `ParameterizedRestConfig` definition is:
+
+```scala
+
+```
+
 
