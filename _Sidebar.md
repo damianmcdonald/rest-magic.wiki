@@ -14,3 +14,4 @@
 * [ParameterizedRestErrorConfig](https://github.com/damianmcdonald/rest-magic/wiki/ParameterizedRestErrorConfig)
 * [ParameterizedHttpErrorConfig](https://github.com/damianmcdonald/rest-magic/wiki/ParameterizedHttpErrorConfig)
 * [FileUploadErrorConfig](https://github.com/damianmcdonald/rest-magic/wiki/FileUploadErrorConfig)
+* [Tips, Tricks & FAQs](https://github.com/damianmcdonald/rest-magic/wiki/Tips, Tricks & FAQs)
