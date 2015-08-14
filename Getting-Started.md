@@ -20,7 +20,7 @@
 
 	```> re-start```
 
-6. Start hacking on `src/main/scala/com/github/damianmcdonald/restmagic/MyMockApi.scala`
+6. Begin hacking on `src/main/scala/com/github/damianmcdonald/restmagic/MyMockApi.scala`
 
 ---
 Next step: [[Creating Your First Mock]]
