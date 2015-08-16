@@ -1,1 +1,1 @@
-[Github Profile](https://github.com/damianmcdonald) | [Demo Project](https://github.com/damianmcdonald/action-figure-magic) | [LinkedIn](#)
+[Github Profile](https://github.com/damianmcdonald) | [Demo Project](https://github.com/damianmcdonald/action-figure-magic) | [LinkedIn](https://www.linkedin.com/in/damianfmc)
